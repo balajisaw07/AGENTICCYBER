@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenAI Fraud Shield — Mastercard Hackathon 2026</title>
+  <meta name="description" content="Closed-loop GenAI fraud detection system. Identify, Generate, and Defend against AI-powered payment fraud." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon">🛡️</span>
+        <div>
+          <div class="logo-title">GenAI Fraud Shield</div>
+          <div class="logo-sub">Mastercard Hackathon 2026</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-center">
+      <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="taxonomy" id="tab-taxonomy">
+          <span class="tab-icon">🎯</span> Identify
+        </button>
+        <button class="tab-btn" data-tab="simulate" id="tab-simulate">
+          <span class="tab-icon">⚡</span> Generate
+        </button>
+        <button class="tab-btn" data-tab="detect" id="tab-detect">
+          <span class="tab-icon">🔍</span> Defend
+        </button>
+        <button class="tab-btn" data-tab="loop" id="tab-loop">
+          <span class="tab-icon">🔄</span> Loop
+        </button>
+      </nav>
+    </div>
+    <div class="header-right">
+      <div class="system-status" id="system-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════ PANEL 1: IDENTIFY ══════════ -->
+  <div class="panel active" id="panel-taxonomy">
+    <div class="panel-header">
+      <h1 class="panel-title">Attack Taxonomy Explorer</h1>
+      <p class="panel-subtitle">
+        <span id="taxonomy-count">—</span> GenAI-powered payment fraud attack vectors identified
+        across <span id="channel-count">—</span> payment channels
+      </p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label>Category</label>
+        <select id="filter-category" class="filter-select">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Channel</label>
+        <select id="filter-channel" class="filter-select">
+          <option value="">All Channels</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Difficulty</label>
+        <select id="filter-difficulty" class="filter-select">
+          <option value="">All Difficulties</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+          <option value="Very High">Very High</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Search</label>
+        <input type="text" id="search-attacks" class="filter-input" placeholder="Search attacks..." />
+      </div>
+      <div class="filter-stats">
+        Showing <span id="showing-count">—</span> attacks
+      </div>
+    </div>
+
+    <!-- Summary bar -->
+    <div class="summary-bar" id="taxonomy-summary-bar"></div>
+
+    <!-- Attack cards grid -->
+    <div class="attack-grid" id="attack-grid">
+      <div class="loading-placeholder">
+        <div class="spinner"></div>
+        <p>Loading taxonomy from Gemini-generated taxonomy.json...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attack Detail Modal -->
+  <div class="modal-overlay" id="attack-modal" style="display:none">
+    <div class="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ PANEL 2: GENERATE ══════════ -->
+  <div class="panel" id="panel-simulate">
+    <div class="panel-header">
+      <h1 class="panel-title">Synthetic Attack Simulation</h1>
+      <p class="panel-subtitle">Generate high-fidelity synthetic fraud transactions from the attack taxonomy</p>
+    </div>
+
+    <div class="simulate-controls">
+      <div class="control-card">
+        <label class="control-label">Transactions to generate</label>
+        <div class="control-row">
+          <input type="range" id="sim-count" min="20" max="200" value="50" class="slider" />
+          <span class="slider-val" id="sim-count-val">50</span>
+        </div>
+      </div>
+      <div class="control-card">
+        <label class="control-label">Attack filter (optional)</label>
+        <select id="sim-attack-filter" class="filter-select" multiple style="height:80px">
+          <option value="">All attack types</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="btn-run-sim">
+        <span class="btn-icon">⚡</span> Run Simulation
+      </button>
+    </div>
+
+    <div class="sim-stats-bar">
+      <div class="sim-stat">
+        <span class="sim-stat-num" id="sim-total">0</span>
+        <span class="sim-stat-label">Total</span>
+      </div>
+      <div class="sim-stat fraud">
+        <span class="sim-stat-num" id="sim-fraud">0</span>
+        <span class="sim-stat-label">🔴 Fraud</span>
+      </div>
+      <div class="sim-stat legit">
+        <span class="sim-stat-num" id="sim-legit">0</span>
+        <span class="sim-stat-label">🟢 Legitimate</span>
+      </div>
+      <div class="sim-stat rate">
+        <span class="sim-stat-num" id="sim-fraud-rate">0%</span>
+        <span class="sim-stat-label">Fraud Rate</span>
+      </div>
+    </div>
+
+    <!-- Live transaction feed -->
+    <div class="feed-container">
+      <div class="feed-header">
+        <span class="feed-title">📡 Live Transaction Feed</span>
+        <span class="feed-badge" id="feed-status">Idle</span>
+      </div>
+      <div class="feed-columns">
+        <span>Time</span><span>Amount</span><span>Channel</span>
+        <span>Merchant</span><span>Countries</span><span>Type</span>
+      </div>
+      <div class="feed-body" id="transaction-feed">
+        <div class="feed-empty">Run a simulation to see transactions stream in...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ PANEL 3: DEFEND ═══════════ -->
+  <div class="panel" id="panel-detect">
+    <div class="panel-header">
+      <h1 class="panel-title">Detection Dashboard</h1>
+      <p class="panel-subtitle">XGBoost + Isolation Forest ensemble — real-time classification results</p>
+    </div>
+
+    <!-- Metric pills -->
+    <div class="metrics-bar">
+      <div class="metric-pill primary" id="metric-prauc">
+        <span class="metric-val">—</span>
+        <span class="metric-label">PR-AUC ◄</span>
+        <span class="metric-note">Primary</span>
+      </div>
+      <div class="metric-pill" id="metric-f1">
+        <span class="metric-val">—</span>
+        <span class="metric-label">F1-Score</span>
+      </div>
+      <div class="metric-pill" id="metric-precision">
+        <span class="metric-val">—</span>
+        <span class="metric-label">Precision</span>
+      </div>
+      <div class="metric-pill" id="metric-recall">
+        <span class="metric-val">—</span>
+        <span class="metric-label">Recall</span>
+      </div>
+      <div class="metric-pill danger" id="metric-fpr">
+        <span class="metric-val">—</span>
+        <span class="metric-label">False +ve Rate</span>
+      </div>
+      <div class="metric-pill" id="metric-round">
+        <span class="metric-val">—</span>
+        <span class="metric-label">Model Round</span>
+      </div>
+    </div>
+
+    <div class="detect-grid">
+      <!-- Confusion Matrix -->
+      <div class="card" id="confusion-card">
+        <div class="card-header">Confusion Matrix</div>
+        <div class="confusion-matrix" id="confusion-matrix">
+          <div class="cm-label-row"><span></span><span class="cm-header">Predicted Legit</span><span class="cm-header">Predicted Fraud</span></div>
+          <div class="cm-row"><span class="cm-row-label">Actual Legit</span><span class="cm-cell tn" id="cm-tn">—</span><span class="cm-cell fp" id="cm-fp">—</span></div>
+          <div class="cm-row"><span class="cm-row-label">Actual Fraud</span><span class="cm-cell fn" id="cm-fn">—</span><span class="cm-cell tp" id="cm-tp">—</span></div>
+        </div>
+        <div class="cm-note">Click cell for drill-down</div>
+      </div>
+
+      <!-- PR Curve -->
+      <div class="card">
+        <div class="card-header">Precision-Recall Curve</div>
+        <div class="chart-container">
+          <canvas id="pr-curve-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Feature Importance -->
+      <div class="card">
+        <div class="card-header">Top Feature Importances (SHAP)</div>
+        <div class="feature-list" id="feature-importance-list">
+          <div class="loading-sm">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Attack Detection Breakdown -->
+      <div class="card wide-card">
+        <div class="card-header">Detection Rate by Attack Type</div>
+        <div class="chart-container tall">
+          <canvas id="attack-breakdown-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flagged Transactions -->
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-header">
+        <span>🚨 Flagged Transactions (live)</span>
+        <button class="btn-sm" id="btn-refresh-flagged">↻ Refresh</button>
+      </div>
+      <div class="flagged-feed" id="flagged-feed">
+        <div class="loading-sm">Loading flagged transactions...</div>
+      </div>
+    </div>
+
+    <!-- Explanation Panel (slide-in) -->
+    <div class="explanation-panel" id="explanation-panel" style="display:none">
+      <div class="explanation-header">
+        <span>🤖 Gemini Fraud Rationale</span>
+        <button class="modal-close" id="exp-close">✕</button>
+      </div>
+      <div class="explanation-body" id="explanation-body"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ PANEL 4: LOOP ══════════════ -->
+  <div class="panel" id="panel-loop">
+    <div class="panel-header">
+      <h1 class="panel-title">Adversarial Feedback Loop</h1>
+      <p class="panel-subtitle">
+        Attacks that evade the detector are mutated by Gemini into harder variants — 
+        the system hardens itself by attacking itself
+      </p>
+    </div>
+
+    <!-- Loop controls -->
+    <div class="loop-controls">
+      <div class="loop-ctrl-group">
+        <label>Rounds to run</label>
+        <input type="number" id="loop-rounds" value="1" min="1" max="5" class="num-input" />
+      </div>
+      <button class="btn-primary" id="btn-run-loop">
+        <span class="btn-icon">🔄</span> Run Loop Round
+      </button>
+      <div class="loop-status-badge" id="loop-status-badge">Idle</div>
+    </div>
+
+    <!-- Progress stepper -->
+    <div class="loop-stepper" id="loop-stepper">
+      <div class="step" id="step-generate"><span class="step-num">1</span><span class="step-label">Generate</span></div>
+      <div class="step-arrow">→</div>
+      <div class="step" id="step-train"><span class="step-num">2</span><span class="step-label">Train</span></div>
+      <div class="step-arrow">→</div>
+      <div class="step" id="step-evaluate"><span class="step-num">3</span><span class="step-label">Evaluate</span></div>
+      <div class="step-arrow">→</div>
+      <div class="step" id="step-mutate"><span class="step-num">4</span><span class="step-label">Mutate</span></div>
+    </div>
+
+    <!-- THE HEADLINE CHART -->
+    <div class="card headline-card">
+      <div class="card-header">
+        PR-AUC & FPR Improvement Across Rounds
+        <span class="headline-badge">The Loop Differentiator</span>
+      </div>
+      <div class="chart-container tall">
+        <canvas id="loop-chart"></canvas>
+      </div>
+    </div>
+
+    <!-- Round by round table -->
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-header">Round Results</div>
+      <div class="table-container">
+        <table class="results-table" id="loop-results-table">
+          <thead>
+            <tr>
+              <th>Round</th><th>PR-AUC ◄</th><th>F1</th>
+              <th>Precision</th><th>Recall</th><th>FPR</th>
+              <th>False Negatives</th><th>Δ PR-AUC</th>
+            </tr>
+          </thead>
+          <tbody id="loop-results-tbody">
+            <tr><td colspan="8" style="text-align:center;color:var(--text-muted)">
+              Run the loop to see results...
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Attack mutation log -->
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-header">Gemini Mutation Log</div>
+      <div class="mutation-log" id="mutation-log">
+        <div class="log-empty">Mutations will appear here after each loop round...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

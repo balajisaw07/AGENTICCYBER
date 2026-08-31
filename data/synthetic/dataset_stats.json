@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-08-25T09:07:23Z",
+  "total_rows": 103950,
+  "fraud_rows": 4750,
+  "legitimate_rows": 99200,
+  "fraud_rate": 0.0456950456950457,
+  "amount": {
+    "overall_mean": 7681.175103896104,
+    "fraud_mean": 39123.96013894737,
+    "legit_mean": 6175.598199495968,
+    "overall_median": 1539.27
+  },
+  "channels": {
+    "upi": 40254,
+    "card_not_present": 25888,
+    "card_present": 15052,
+    "digital_wallet": 9807,
+    "bnpl": 5465,
+    "wire_transfer": 4995,
+    "digital_wallets": 985,
+    "p2p": 508,
+    "ach": 429,
+    "wire_transfers": 329,
+    "swift": 238
+  },
+  "fraud_by_channel": {
+    "digital_wallets": 985,
+    "card_not_present": 898,
+    "upi": 805,
+    "p2p": 508,
+    "bnpl": 500,
+    "ach": 429,
+    "wire_transfers": 329,
+    "swift": 238,
+    "card_present": 58
+  },
+  "date_range": {
+    "min": "2026-06-01 00:00:10",
+    "max": "2026-08-29 23:58:14"
+  },
+  "attack_distribution": [
+    {
+      "attack_id": "ATK-001",
+      "attack_name": "Diffusion-Generated Composite Document eKYC Injection",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-002",
+      "attack_name": "Neural Persona Generation for Automated Credit Harvesting",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-003",
+      "attack_name": "GAN-Driven Synchronized Facial Liveness Spoofing",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-004",
+      "attack_name": "Multi-Modal Synthetic Credit File Warm-Up Automation",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-005",
+      "attack_name": "Low-Latency Voice Clone Injection on Step-Up Callbacks",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-006",
+      "attack_name": "Dynamic Facial GAN Video Stream Injection for WebRTC KYC",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-007",
+      "attack_name": "3D NeRF Parametric Mesh Re-projection against Depth Cameras",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-008",
+      "attack_name": "Cross-Modal Synchronized Lip-Sync Fraud in Multi-Factor Auth",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-009",
+      "attack_name": "Real-Time Voice-Cloned Executive Wire Authorization",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-010",
+      "attack_name": "AI-Driven Adaptive Romance & Investment Trust Escalation",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-011",
+      "attack_name": "Autonomous Interactive Voice Bank Impersonation & OTP Hijack",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-012",
+      "attack_name": "GenAI Vendor Email & Voice Multimodal Account Diversion",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-013",
+      "attack_name": "Social Graph Voice Clone Emergency Kinship Exploitation",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-014",
+      "attack_name": "RL-Driven Keystroke and Mouse Dynamics Emulation ATO",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-015",
+      "attack_name": "LLM Agent Pacing and Navigation ATO Drain",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-016",
+      "attack_name": "Adversarial Synthetic Device Context ATO",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-017",
+      "attack_name": "Multi-Session Dwell-Time Agentic Account Warming",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-018",
+      "attack_name": "Black-Box Model Inversion Threshold Probing",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-019",
+      "attack_name": "Indirect Prompt Injection via Unstructured SWIFT Memo Fields",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-020",
+      "attack_name": "Continuous Retraining Feedback Loop Poisoning",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-021",
+      "attack_name": "Adversarial Biometric Telemetry Jitter Synthesis",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-022",
+      "attack_name": "Synthetic Police Report Generation for High-Value Disallowance",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-023",
+      "attack_name": "LLM-Automated Regulatory & Arbitration Notice Overwhelm",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-024",
+      "attack_name": "Diffusion-Based Photographic Item-Defect Evidence Generation",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-025",
+      "attack_name": "Multi-Agent Graph Topology Camouflage via Micro-Splitting",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-026",
+      "attack_name": "Dynamic Temporal Jittering Cross-Border Mule Routing",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-027",
+      "attack_name": "Agentic Mule Account Lifecycle Mimicry",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-028",
+      "attack_name": "Autonomous LLM-Generated Niche Dropshipping Storefront Network",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-029",
+      "attack_name": "Diffusion-Enhanced Flash BNPL Merchant Arbitrage",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-030",
+      "attack_name": "GenAI Shell-Store Micro-Transaction Carding Pipeline",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-031",
+      "attack_name": "Deepfake Digital Asset E-Commerce Shell Scheme",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-032",
+      "attack_name": "Indirect Prompt Injection in Open Banking Invoice Parsing Agents",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-033",
+      "attack_name": "LLM Context-Window Poisoning for Micropayment Threshold Evasion",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-034",
+      "attack_name": "Autonomous Agent API Tool-Call Parameter Overriding",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-035",
+      "attack_name": "Multi-Agent Consensus Subversion for Distributed Payment Splitting",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-036",
+      "attack_name": "Real-Time Generative QR Code Payload Overlay Manipulation",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-037",
+      "attack_name": "Visual Prompt Injection on Multimodal QR Scan Engines",
+      "count": 125
+    },
+    {
+      "attack_id": "ATK-038",
+      "attack_name": "Neural Audio-Visual Dynamic RTP Parameter Inflation",
+      "count": 125
+    }
+  ],
+  "validation": {
+    "fraud_rate": {
+      "value": 0.0456950456950457,
+      "pass": "True",
+      "note": "4.570% fraud rate (target: 0.5% - 10%)"
+    },
+    "amount_distribution": {
+      "ks_stat": 0.01,
+      "p_value": 0.963973606015013,
+      "pass": "True",
+      "note": "KS test on legit amount distributions"
+    },
+    "no_negative_amounts": {
+      "value": 0,
+      "pass": true,
+      "note": "0 negative amounts found"
+    },
+    "attack_coverage": {
+      "value": 38,
+      "pass": true,
+      "note": "38 distinct attack types in dataset"
+    },
+    "no_null_ids": {
+      "value": 0,
+      "pass": true,
+      "note": "0 null transaction IDs"
+    }
+  }
+}

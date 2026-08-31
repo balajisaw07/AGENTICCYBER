@@ -1,0 +1,1925 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "generated_at": "2026-08-25T08:40:57Z",
+    "model_used": "models/gemini-3.6-flash",
+    "total_attacks": 38,
+    "categories": [
+      "Synthetic Identity Creation & Automated Onboarding Fraud",
+      "Real-Time Biometric Bypass & Identity Spoofing",
+      "Hyper-Personalized Conversational Social Engineering",
+      "Agentic Account Takeover & Behavioral Mimicry",
+      "Adversarial Evasion & AI Fraud Engine Manipulation",
+      "AI-Fabricated Dispute & Chargeback Abuse",
+      "Autonomous Smurfing & Mule Network Orchestration",
+      "GenAI Synthetic Merchant & E-commerce Scams",
+      "Agentic Payment Exploitation & Logic Bypasses",
+      "Dynamic Visual & QR-Based Request-to-Pay Manipulation"
+    ],
+    "channels_covered": [
+      "ach",
+      "bnpl",
+      "card_not_present",
+      "card_present",
+      "digital_wallets",
+      "p2p",
+      "swift",
+      "upi",
+      "wire_transfers"
+    ],
+    "difficulty_distribution": {
+      "High": 19,
+      "Very High": 17,
+      "Medium": 2
+    }
+  },
+  "attacks": [
+    {
+      "id": "ATK-001",
+      "name": "Diffusion-Generated Composite Document eKYC Injection",
+      "category": "Synthetic Identity Creation & Automated Onboarding Fraud",
+      "channels": [
+        "bnpl",
+        "digital_wallets"
+      ],
+      "genai_technique": "Latent Diffusion Models tailored for high-resolution security document synthesis",
+      "control_bypassed": "Document authenticity verification, image metadata analysis, and OCR consistency checks",
+      "behavioral_signature": {
+        "amount_pattern": "Initial zero-dollar or low-value ($1-$5) micro-authorizations, followed by medium-value checkout loans ($200-$600) matching specific high-resale retail items.",
+        "velocity_pattern": "Low initial onboarding velocity (1 registration/day), followed by instant credit utilization upon approval within 15 minutes.",
+        "timing_pattern": "Concentrated during off-peak processing hours (01:00 - 04:00 UTC) to target automated approval pipelines lacking human review.",
+        "geo_pattern": "Synthetic address location geographically consistent with residential IP subnets via residential proxy networks.",
+        "device_pattern": "Single-use virtual machine instances with manipulated Canvas/WebGL footprints matching low-end mobile devices."
+      },
+      "injection_params": {
+        "description": "High-fidelity synthetic driver's licenses and utility bills generated via conditional diffusion, targeting automated BNPL approval flows.",
+        "amount_range_min": 150,
+        "amount_range_max": 1200,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 4,
+        "new_beneficiary_probability": 0.85,
+        "cross_border_probability": 0.05,
+        "night_transaction_probability": 0.65,
+        "high_entropy_device_probability": 0.8,
+        "buildup_period_days": 2,
+        "channels": [
+          "bnpl",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "electronics",
+          "apparel",
+          "gift_cards"
+        ],
+        "sender_age_days_max": 7,
+        "round_amount_probability": 0.15,
+        "special_params": {
+          "exif_metadata_spoofing": true,
+          "document_distortion_variance": 0.04
+        }
+      },
+      "real_world_grounding": "Observed in digital banking eKYC pipelines where deep learning models bypass traditional pixel-level tampering flags by generating documents from latent space without edit artifacts.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Bypasses legacy photo-tampering detection by lacking copy-paste boundaries, resampling artifacts, or EXIF inconsistencies.",
+      "estimated_annual_loss_usd": "250000000"
+    },
+    {
+      "id": "ATK-002",
+      "name": "Neural Persona Generation for Automated Credit Harvesting",
+      "category": "Synthetic Identity Creation & Automated Onboarding Fraud",
+      "channels": [
+        "card_not_present",
+        "bnpl"
+      ],
+      "genai_technique": "Fine-tuned LLMs generating contextually coherent digital footprints and proof-of-address documents",
+      "control_bypassed": "Identity correlation scoring, thin-file fraud detectors, and automated address verification systems (AVS)",
+      "behavioral_signature": {
+        "amount_pattern": "Progressive credit line expansion pattern: starting with small purchases ($20-$50), escalating rapidly to maximum credit limit cash-out once limits increase.",
+        "velocity_pattern": "Burst activity spaced by 72-hour intervals to allow settlement and artificially boost internal credit scores.",
+        "timing_pattern": "Uniform distribution across standard business hours to mimic legitimate consumer behavior patterns.",
+        "geo_pattern": "Strict alignment between residential proxy geolocation and generated identity SSN/utility registration zip code.",
+        "device_pattern": "Consistent browser fingerprint per synthetic identity using persistent browser profile containers."
+      },
+      "injection_params": {
+        "description": "LLM-orchestrated creation of realistic synthetic biographies, financial histories, and utility statements designed to construct plausible thin-file credit applicants.",
+        "amount_range_min": 50,
+        "amount_range_max": 3500,
+        "amount_distribution": "normal",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 2,
+        "new_beneficiary_probability": 0.4,
+        "cross_border_probability": 0.1,
+        "night_transaction_probability": 0.15,
+        "high_entropy_device_probability": 0.3,
+        "buildup_period_days": 30,
+        "channels": [
+          "card_not_present",
+          "bnpl"
+        ],
+        "merchant_categories": [
+          "department_stores",
+          "travel",
+          "digital_goods"
+        ],
+        "sender_age_days_max": 45,
+        "round_amount_probability": 0.25,
+        "special_params": {
+          "synthetic_credit_file_depth": 3,
+          "automated_utility_bill_generation": true
+        }
+      },
+      "real_world_grounding": "Utilizes LLM agents to automatically register email addresses, maintain consistent web presence, and generate customized proof-of-residence PDFs that pass optical verification.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Generates uniquely contextual text and realistic document layouts that defeat string-matching and static layout templates used by risk engines.",
+      "estimated_annual_loss_usd": "400000000"
+    },
+    {
+      "id": "ATK-003",
+      "name": "GAN-Driven Synchronized Facial Liveness Spoofing",
+      "category": "Synthetic Identity Creation & Automated Onboarding Fraud",
+      "channels": [
+        "digital_wallets",
+        "card_present"
+      ],
+      "genai_technique": "3D-aware Generative Adversarial Networks (3D-GANs) for real-time video liveness synthesis",
+      "control_bypassed": "Active and passive biometric presentation attack detection (PAD), head pose challenge-response mechanisms",
+      "behavioral_signature": {
+        "amount_pattern": "High-value immediate transfer ($500-$2500) within 5 minutes of account opening via instant payment rails.",
+        "velocity_pattern": "Single high-velocity burst immediately post-onboarding followed by abandoned account state.",
+        "timing_pattern": "Random distribution, frequently aligning with weekend periods when manual fraud operations are understaffed.",
+        "geo_pattern": "IP address geolocated to major metropolitan areas, offset from card billing zip code by 50-100 miles.",
+        "device_pattern": "Virtual camera driver outputs fed directly into web-based eKYC video capture interfaces."
+      },
+      "injection_params": {
+        "description": "Real-time generation of depth-consistent facial video feeds responding dynamically to liveness prompts (smiling, blinking, head rotation).",
+        "amount_range_min": 300,
+        "amount_range_max": 5000,
+        "amount_distribution": "exponential",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 8,
+        "new_beneficiary_probability": 0.95,
+        "cross_border_probability": 0.2,
+        "night_transaction_probability": 0.4,
+        "high_entropy_device_probability": 0.9,
+        "buildup_period_days": 0,
+        "channels": [
+          "digital_wallets",
+          "card_present"
+        ],
+        "merchant_categories": [
+          "crypto_exchanges",
+          "p2p_transfers"
+        ],
+        "sender_age_days_max": 1,
+        "round_amount_probability": 0.5,
+        "special_params": {
+          "realtime_headpose_synthesis": true,
+          "virtual_cam_injection": true
+        }
+      },
+      "real_world_grounding": "Targeted attack against biometric onboarding systems where deepfake video injection feeds bypass standard liveness detection algorithms.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Correctly answers motion-based liveness challenges (e.g., turn head left) while matching physical features of synthetic ID photos.",
+      "estimated_annual_loss_usd": "180000000"
+    },
+    {
+      "id": "ATK-004",
+      "name": "Multi-Modal Synthetic Credit File Warm-Up Automation",
+      "category": "Synthetic Identity Creation & Automated Onboarding Fraud",
+      "channels": [
+        "card_not_present",
+        "digital_wallets"
+      ],
+      "genai_technique": "Multi-modal LLMs orchestrating automated consumer activity and document generation across platforms",
+      "control_bypassed": "Early-life fraud engines, velocity limits, and dormant account flags",
+      "behavioral_signature": {
+        "amount_pattern": "Low dollar values ($5-$25) repeated consistently over 60-90 days, transitioning to sudden maximum extraction across multiple connected merchant accounts.",
+        "velocity_pattern": "1-3 transactions per week during warm-up phase, accelerating to 10-20 transactions/hour during liquidation phase.",
+        "timing_pattern": "Strict adherence to human circadian rhythm models generated by LLM agent schedulers.",
+        "geo_pattern": "Consistent IP/device pairing tied to dedicated cloud-hosted residential proxies.",
+        "device_pattern": "Highly stable, low-entropy device fingerprints created to build trust scores over time."
+      },
+      "injection_params": {
+        "description": "Multi-agent GenAI orchestration maintaining hundreds of synthetic identities through realistic low-value transactions before coordinated credit extraction.",
+        "amount_range_min": 5,
+        "amount_range_max": 4500,
+        "amount_distribution": "bimodal",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 15,
+        "new_beneficiary_probability": 0.3,
+        "cross_border_probability": 0.1,
+        "night_transaction_probability": 0.1,
+        "high_entropy_device_probability": 0.1,
+        "buildup_period_days": 60,
+        "channels": [
+          "card_not_present",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "groceries",
+          "subscriptions",
+          "electronics"
+        ],
+        "sender_age_days_max": 90,
+        "round_amount_probability": 0.05,
+        "special_params": {
+          "warmup_duration_days": 60,
+          "coordinated_liquidation_trigger": "credit_limit_increase"
+        }
+      },
+      "real_world_grounding": "Sophisticated bust-out fraud rings utilizing automated agents to nurture synthetic identities across financial institutions before executing simultaneous credit defaults.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Constructs extensive legitimate-looking transaction history that raises model confidence scores prior to the attack window.",
+      "estimated_annual_loss_usd": "500000000"
+    },
+    {
+      "id": "ATK-005",
+      "name": "Low-Latency Voice Clone Injection on Step-Up Callbacks",
+      "category": "Real-Time Biometric Bypass & Identity Spoofing",
+      "channels": [
+        "upi",
+        "p2p",
+        "digital_wallets"
+      ],
+      "genai_technique": "Zero-shot streaming neural voice cloning with real-time noise matching",
+      "control_bypassed": "Interactive Voice Response (IVR) biometrics and agent voice verification",
+      "behavioral_signature": {
+        "amount_pattern": "Transactions slightly below high-value manual review thresholds ($2,000-$4,800)",
+        "velocity_pattern": "Single high-value transfer immediately following successful IVR challenge completion",
+        "timing_pattern": "Conducted during off-peak customer service hours to force automated IVR callbacks",
+        "geo_pattern": "Device IP aligns with victim home region, audio stream routed via residential proxy",
+        "device_pattern": "Virtual audio cable driver detected at OS telemetry level, emulating mobile SIP client"
+      },
+      "injection_params": {
+        "description": "Voice deepfake injected via virtual microphone interface during high-risk transfer step-up call",
+        "amount_range_min": 2000,
+        "amount_range_max": 4800,
+        "amount_distribution": "uniform",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 3,
+        "new_beneficiary_probability": 0.95,
+        "cross_border_probability": 0.15,
+        "night_transaction_probability": 0.75,
+        "high_entropy_device_probability": 0.85,
+        "buildup_period_days": 2,
+        "channels": [
+          "upi",
+          "p2p",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "p2p_transfer",
+          "crypto_exchange"
+        ],
+        "sender_age_days_max": 180,
+        "round_amount_probability": 0.4,
+        "special_params": {
+          "latency_ms": 180,
+          "acoustic_environment_matching": true,
+          "sample_length_seconds": 15
+        }
+      },
+      "real_world_grounding": "Observed in CEO fraud incidents and automated P2P wire verification bypasses using 3-second audio samples scraped from social media.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Bypasses legacy spectral analysis by injecting synthetic background room acoustic noise and natural micro-hesitations.",
+      "estimated_annual_loss_usd": "450,000,000"
+    },
+    {
+      "id": "ATK-006",
+      "name": "Dynamic Facial GAN Video Stream Injection for WebRTC KYC",
+      "category": "Real-Time Biometric Bypass & Identity Spoofing",
+      "channels": [
+        "wire_transfers",
+        "digital_wallets"
+      ],
+      "genai_technique": "Real-time latent-diffusion face swapping with optical flow liveness synchronization",
+      "control_bypassed": "Active facial liveness (prompted head turns, blinking, and gesture challenges)",
+      "behavioral_signature": {
+        "amount_pattern": "Initial zero-dollar verification followed by rapid max-limit wire drain",
+        "velocity_pattern": "High burst velocity (4-8 transactions) within 30 minutes of biometric re-verification",
+        "timing_pattern": "Business hours to blend with standard high-value enterprise transfer windows",
+        "geo_pattern": "Mismatched WebRTC media peer IP compared to HTTP request origin IP",
+        "device_pattern": "Android emulator using custom camera HAL driver injecting synthetic video frame buffer"
+      },
+      "injection_params": {
+        "description": "Injects real-time deepfake video stream into WebRTC session to pass dynamic liveness prompts",
+        "amount_range_min": 5000,
+        "amount_range_max": 25000,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 4,
+        "velocity_per_hour_max": 8,
+        "new_beneficiary_probability": 0.9,
+        "cross_border_probability": 0.6,
+        "night_transaction_probability": 0.1,
+        "high_entropy_device_probability": 0.9,
+        "buildup_period_days": 0,
+        "channels": [
+          "wire_transfers",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "wire_service",
+          "gold_bullion"
+        ],
+        "sender_age_days_max": 730,
+        "round_amount_probability": 0.25,
+        "special_params": {
+          "fps_consistency": 30,
+          "challenge_response_delay_ms": 450,
+          "synthetic_depth_map": true
+        }
+      },
+      "real_world_grounding": "Targeted mobile banking applications in East Asia and Europe using customized software to bypass video-based identity verification.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Dynamic generation responds in real-time to random operator challenges (e.g., 'hold up 3 fingers'), neutralizing static liveness detectors.",
+      "estimated_annual_loss_usd": "620,000,000"
+    },
+    {
+      "id": "ATK-007",
+      "name": "3D NeRF Parametric Mesh Re-projection against Depth Cameras",
+      "category": "Real-Time Biometric Bypass & Identity Spoofing",
+      "channels": [
+        "upi",
+        "digital_wallets"
+      ],
+      "genai_technique": "3D Neural Radiance Fields (NeRF) generation from single high-res source photograph",
+      "control_bypassed": "Structured light and time-of-flight (ToF) 3D facial depth sensors",
+      "behavioral_signature": {
+        "amount_pattern": "Structured micro-payments followed by full account balance sweep",
+        "velocity_pattern": "2-4 transactions per hour across multiple merchant terminals",
+        "timing_pattern": "Late night / early morning hours",
+        "geo_pattern": "Local physical POS or NFC emulation near known compromised target locations",
+        "device_pattern": "Modified smartphone hardware projecting synthesized IR patterns onto physical screen masks"
+      },
+      "injection_params": {
+        "description": "Synthesizes 3D volumetric facial mesh projected to fool hardware-level depth sensors on mobile devices",
+        "amount_range_min": 500,
+        "amount_range_max": 3500,
+        "amount_distribution": "normal",
+        "velocity_per_hour_min": 2,
+        "velocity_per_hour_max": 5,
+        "new_beneficiary_probability": 0.7,
+        "cross_border_probability": 0.05,
+        "night_transaction_probability": 0.8,
+        "high_entropy_device_probability": 0.95,
+        "buildup_period_days": 1,
+        "channels": [
+          "upi",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "convenience_store",
+          "gift_cards"
+        ],
+        "sender_age_days_max": 365,
+        "round_amount_probability": 0.6,
+        "special_params": {
+          "ir_reflectance_simulation": true,
+          "mesh_vertex_count": 50000
+        }
+      },
+      "real_world_grounding": "Derived from laboratory research demonstrating 3D volumetric face reconstructions defeating hardware-level infrared depth mapping on flagship smartphones.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Matches expected infra-red reflectivity and true depth coordinates, defeating standard planar/2D photo rejection algorithms.",
+      "estimated_annual_loss_usd": "180,000,000"
+    },
+    {
+      "id": "ATK-008",
+      "name": "Cross-Modal Synchronized Lip-Sync Fraud in Multi-Factor Auth",
+      "category": "Real-Time Biometric Bypass & Identity Spoofing",
+      "channels": [
+        "p2p",
+        "wire_transfers"
+      ],
+      "genai_technique": "Audio-driven latent video animation with unified visual-phoneme alignment",
+      "control_bypassed": "Multimodal biometric verification requiring simultaneous vocal phrase and matching lip movement",
+      "behavioral_signature": {
+        "amount_pattern": "Uniform high-value transfers to newly bound peer accounts",
+        "velocity_pattern": "Exactly 1 transaction per authentication challenge",
+        "timing_pattern": "Distributed uniformly throughout the week",
+        "geo_pattern": "International IP switching immediately prior to step-up triggering",
+        "device_pattern": "Clean browser environment running virtual camera loopback driver"
+      },
+      "injection_params": {
+        "description": "Generates perfectly synchronized face video and cloned voice speaking a randomized OTP text prompt",
+        "amount_range_min": 1500,
+        "amount_range_max": 10000,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 2,
+        "new_beneficiary_probability": 0.85,
+        "cross_border_probability": 0.4,
+        "night_transaction_probability": 0.3,
+        "high_entropy_device_probability": 0.7,
+        "buildup_period_days": 0,
+        "channels": [
+          "p2p",
+          "wire_transfers"
+        ],
+        "merchant_categories": [
+          "p2p_transfer",
+          "bank_transfer"
+        ],
+        "sender_age_days_max": 500,
+        "round_amount_probability": 0.3,
+        "special_params": {
+          "phoneme_sync_error_margin_ms": 12,
+          "dynamic_phrase_reading": true
+        }
+      },
+      "real_world_grounding": "Sophisticated social engineering campaigns targeting high-net-worth accounts requiring multi-modal 'read phrase aloud' video verification.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Defeats multi-modal cross-correlation detectors by generating precise sub-frame audio-visual alignment.",
+      "estimated_annual_loss_usd": "310,000,000"
+    },
+    {
+      "id": "ATK-009",
+      "name": "Real-Time Voice-Cloned Executive Wire Authorization",
+      "category": "Hyper-Personalized Conversational Social Engineering",
+      "channels": [
+        "wire_transfers",
+        "swift"
+      ],
+      "genai_technique": "Low-latency neural voice cloning integrated with autonomous conversational agents",
+      "control_bypassed": "Out-of-band voice verification and dual-custody phone callback protocols",
+      "behavioral_signature": {
+        "amount_pattern": "Single high-value wire transfer structured just below board-level authorization thresholds ($250,000 - $950,000).",
+        "velocity_pattern": "Low velocity per account (1-2 transactions total), but executed rapidly within a 30-minute conversational window.",
+        "timing_pattern": "Concentrated during late Friday afternoon or right before holiday weekends to minimize internal audit verification.",
+        "geo_pattern": "Initiated from legitimate corporate IP space via compromised VPN endpoints, terminating in offshore correspondent bank accounts.",
+        "device_pattern": "Legitimate enrolled corporate laptop fingerprint used via remote desktop protocol or session hijacking."
+      },
+      "injection_params": {
+        "description": "Voice-cloned executive impersonation targeting finance directors to approve urgent acquisition transfers.",
+        "amount_range_min": 250000,
+        "amount_range_max": 950000,
+        "amount_distribution": "uniform",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 2,
+        "new_beneficiary_probability": 0.95,
+        "cross_border_probability": 0.85,
+        "night_transaction_probability": 0.15,
+        "high_entropy_device_probability": 0.2,
+        "buildup_period_days": 14,
+        "channels": [
+          "wire_transfers",
+          "swift"
+        ],
+        "merchant_categories": [
+          "corporate_services",
+          "legal_escrow"
+        ],
+        "sender_age_days_max": 1825,
+        "round_amount_probability": 0.4,
+        "special_params": {
+          "voice_clone_similarity_score": 0.94,
+          "target_role": "CFO_or_Finance_Controller"
+        }
+      },
+      "real_world_grounding": "Simulates documented incidents such as the $35M UAE bank deepfake voice scam and the $25M Hong Kong multinational Arup deepfake CFO video conference fraud.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Traditional voice biometrics fail due to high-fidelity AI voice synthesis; transaction behavioral models see authentic credentials and standard corporate network signatures.",
+      "estimated_annual_loss_usd": "$1,200,000,000"
+    },
+    {
+      "id": "ATK-010",
+      "name": "AI-Driven Adaptive Romance & Investment Trust Escalation",
+      "category": "Hyper-Personalized Conversational Social Engineering",
+      "channels": [
+        "p2p",
+        "upi"
+      ],
+      "genai_technique": "Multimodal LLM with long-term memory retrieval and hyper-personalized sentiment modeling",
+      "control_bypassed": "P2P rapid velocity flags and sudden high-value transfer warnings through multi-week behavioral warming",
+      "behavioral_signature": {
+        "amount_pattern": "Exponentially scaling amounts starting at micro-transfers ($10-$50) escalating over months to large payments ($10,000-$50,000).",
+        "velocity_pattern": "Low initial transaction velocity building to 3-5 transfers per week during critical 'investment' or 'emergency' phases.",
+        "timing_pattern": "Transactions correlate with active late-night messaging sessions logged via victim device telemetry.",
+        "geo_pattern": "Domestic P2P endpoints transitioning to crypto-fiat gateway merchant accounts.",
+        "device_pattern": "Victim's personal mobile device is used directly, presenting zero device fingerprint anomaly."
+      },
+      "injection_params": {
+        "description": "Multi-month conversational AI trust-building campaign culminating in repeated P2P investment transfers.",
+        "amount_range_min": 50,
+        "amount_range_max": 50000,
+        "amount_distribution": "exponential",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 3,
+        "new_beneficiary_probability": 0.6,
+        "cross_border_probability": 0.2,
+        "night_transaction_probability": 0.45,
+        "high_entropy_device_probability": 0.05,
+        "buildup_period_days": 45,
+        "channels": [
+          "p2p",
+          "upi"
+        ],
+        "merchant_categories": [
+          "p2p_transfer",
+          "crypto_exchange"
+        ],
+        "sender_age_days_max": 3650,
+        "round_amount_probability": 0.65,
+        "special_params": {
+          "conversation_length_days": 60,
+          "sentiment_intensity_score": 0.88
+        }
+      },
+      "real_world_grounding": "Based on global 'Pig Butchering' (Sha Zhu Pan) schemes enhanced by GenAI agents capable of maintaining thousands of concurrent long-term romantic personas.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Transactions are fully authorized by the legitimate account holder from their primary device; warm-up period bypasses baseline step-up authentication thresholds.",
+      "estimated_annual_loss_usd": "$3,500,000,000"
+    },
+    {
+      "id": "ATK-011",
+      "name": "Autonomous Interactive Voice Bank Impersonation & OTP Hijack",
+      "category": "Hyper-Personalized Conversational Social Engineering",
+      "channels": [
+        "upi",
+        "p2p"
+      ],
+      "genai_technique": "Autonomous conversational voice agents with dynamic dialog tree adaptation and real-time contextual response generation",
+      "control_bypassed": "SMS-OTP and app push notification multi-factor authentication controls",
+      "behavioral_signature": {
+        "amount_pattern": "Full account balance drain broken into 2-3 maximum allowed transaction limit chunks.",
+        "velocity_pattern": "High burst velocity with multiple transfers occurring within a 10-minute window during an active spoofed call.",
+        "timing_pattern": "Executed during business hours to mimic legitimate bank fraud department outreach.",
+        "geo_pattern": "New device registration or immediate UPI handle binding from an unfamiliar ASN followed instantly by transfers.",
+        "device_pattern": "High-entropy device fingerprint or newly registered virtual mobile device interface."
+      },
+      "injection_params": {
+        "description": "AI voice bot impersonates bank anti-fraud team, inducing user to reveal step-up OTPs during payment authorization.",
+        "amount_range_min": 1000,
+        "amount_range_max": 15000,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 3,
+        "velocity_per_hour_max": 8,
+        "new_beneficiary_probability": 0.9,
+        "cross_border_probability": 0.05,
+        "night_transaction_probability": 0.1,
+        "high_entropy_device_probability": 0.85,
+        "buildup_period_days": 0,
+        "channels": [
+          "upi",
+          "p2p"
+        ],
+        "merchant_categories": [
+          "fast_p2p",
+          "digital_wallets"
+        ],
+        "sender_age_days_max": 1095,
+        "round_amount_probability": 0.2,
+        "special_params": {
+          "otp_capture_success_rate": 0.72,
+          "caller_id_spoofing": true
+        }
+      },
+      "real_world_grounding": "Evolved from vishing bots like FraudGPT and automated OTP bots, leveraging LLM voice models to convincingly overcome user hesitation during live calls.",
+      "detection_difficulty": "Medium",
+      "evasion_characteristics": "The attack tricks the victim into providing valid 2FA credentials or confirming push notifications in real time while the AI maintains fluid dialogue.",
+      "estimated_annual_loss_usd": "$850,000,000"
+    },
+    {
+      "id": "ATK-012",
+      "name": "GenAI Vendor Email & Voice Multimodal Account Diversion",
+      "category": "Hyper-Personalized Conversational Social Engineering",
+      "channels": [
+        "swift",
+        "wire_transfers"
+      ],
+      "genai_technique": "Multimodal LLM email chain parser combined with synthetic voice verification confirmation",
+      "control_bypassed": "Accounts payable supplier verification procedures and phone-based account change sign-offs",
+      "behavioral_signature": {
+        "amount_pattern": "Matches legitimate historical invoice amounts exactly, down to specific cents ($45,210.88).",
+        "velocity_pattern": "Standard invoicing cadence matching prior vendor payment schedules (e.g., net-30 or net-60 cyclic payments).",
+        "timing_pattern": "Aligned with regular vendor payment run schedules on standard business days.",
+        "geo_pattern": "Wire routed to a domestic or foreign mule account claiming to be a new clearing bank for the vendor.",
+        "device_pattern": "Submitted via legitimate corporate ERP system by an deceived internal accounts payable employee."
+      },
+      "injection_params": {
+        "description": "AI intercepts vendor communication, generates convincing updated bank detail requests, and answers callback verifications via cloned voice.",
+        "amount_range_min": 10000,
+        "amount_range_max": 500000,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 1,
+        "new_beneficiary_probability": 1.0,
+        "cross_border_probability": 0.4,
+        "night_transaction_probability": 0.05,
+        "high_entropy_device_probability": 0.1,
+        "buildup_period_days": 20,
+        "channels": [
+          "swift",
+          "wire_transfers"
+        ],
+        "merchant_categories": [
+          "b2b_payments",
+          "vendor_settlement"
+        ],
+        "sender_age_days_max": 2190,
+        "round_amount_probability": 0.05,
+        "special_params": {
+          "invoice_match_accuracy": 0.99,
+          "synthetic_callback_passed": true
+        }
+      },
+      "real_world_grounding": "Reflects modern Vendor Email Compromise (VEC) trends where AI monitors ongoing thread history and synthesizes supporting documentation and voice callbacks.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Payment metadata aligns perfectly with expected operational schedules and amounts; human verification controls are bypassed via synthetic voice callbacks.",
+      "estimated_annual_loss_usd": "$2,100,000,000"
+    },
+    {
+      "id": "ATK-013",
+      "name": "Social Graph Voice Clone Emergency Kinship Exploitation",
+      "category": "Hyper-Personalized Conversational Social Engineering",
+      "channels": [
+        "upi",
+        "p2p"
+      ],
+      "genai_technique": "Zero-shot voice cloning coupled with real-time social media scraping and contextual grounding LLM",
+      "control_bypassed": "P2P instant transfer recipient confirmation prompts and cooling-off period safeguards",
+      "behavioral_signature": {
+        "amount_pattern": "Urgent round-number transfers matching maximum instant limit thresholds ($1,000 - $5,000).",
+        "velocity_pattern": "High burst velocity (2-4 transactions within 15 minutes) until account limits or funds are exhausted.",
+        "timing_pattern": "Late night or early morning hours to heighten distress and reduce double-checking with other family members.",
+        "geo_pattern": "Victim initiates payment from standard home location to an newly generated UPI/P2P mule handle.",
+        "device_pattern": "Standard primary mobile device of the victim."
+      },
+      "injection_params": {
+        "description": "Cloned voice of a family member claims medical/legal emergency, demanding immediate instant P2P transfers.",
+        "amount_range_min": 500,
+        "amount_range_max": 5000,
+        "amount_distribution": "uniform",
+        "velocity_per_hour_min": 2,
+        "velocity_per_hour_max": 6,
+        "new_beneficiary_probability": 0.95,
+        "cross_border_probability": 0.1,
+        "night_transaction_probability": 0.7,
+        "high_entropy_device_probability": 0.05,
+        "buildup_period_days": 0,
+        "channels": [
+          "upi",
+          "p2p"
+        ],
+        "merchant_categories": [
+          "p2p_instant",
+          "emergency_remittance"
+        ],
+        "sender_age_days_max": 1460,
+        "round_amount_probability": 0.8,
+        "special_params": {
+          "voice_sample_source": "social_media_audio",
+          "urgency_index": 0.95
+        }
+      },
+      "real_world_grounding": "Widely reported grandparent/kinship scam evolution utilizing short TikTok/Instagram audio clips to clone voices for emergency bail/hospital scams.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Exploits acute emotional distress so victims bypass standard safety pop-ups and override fraud warnings on their own devices.",
+      "estimated_annual_loss_usd": "$650,000,000"
+    },
+    {
+      "id": "ATK-014",
+      "name": "RL-Driven Keystroke and Mouse Dynamics Emulation ATO",
+      "category": "Agentic Account Takeover & Behavioral Mimicry",
+      "channels": [
+        "card_not_present",
+        "bnpl"
+      ],
+      "genai_technique": "Reinforcement Learning (PPO) trained on victim behavioral telemetry",
+      "control_bypassed": "Behavioral Biometric Analysis Engines (Keystroke Flight/Dwell Time & Bezier Mouse Jitter)",
+      "behavioral_signature": {
+        "amount_pattern": "Gradual escalation from small verification checks ($15-$45) to medium threshold purchases ($400-$1200)",
+        "velocity_pattern": "Low velocity burst of 1-3 transactions per active session, spaced across multiple hours",
+        "timing_pattern": "Mirrors the legitimate account holder's historical active window within +/- 30 minutes",
+        "geo_pattern": "Proxied through residential IP pools matching victim MSA (Metropolitan Statistical Area)",
+        "device_pattern": "Spoofed browser environment with realistic canvas telemetry and dynamic timing jitter"
+      },
+      "injection_params": {
+        "description": "RL agent injecting synthetic telemetry events directly into web browser event loops to mimic victim interaction cadence",
+        "amount_range_min": 15,
+        "amount_range_max": 1200,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 0.2,
+        "velocity_per_hour_max": 2,
+        "new_beneficiary_probability": 0.4,
+        "cross_border_probability": 0.05,
+        "night_transaction_probability": 0.15,
+        "high_entropy_device_probability": 0.1,
+        "buildup_period_days": 2,
+        "channels": [
+          "card_not_present",
+          "bnpl"
+        ],
+        "merchant_categories": [
+          "digital_goods",
+          "apparel",
+          "electronics"
+        ],
+        "sender_age_days_max": 730,
+        "round_amount_probability": 0.05,
+        "special_params": {
+          "keystroke_jitter_ms": 42,
+          "mouse_curve_type": "bezier_ppo_optimized"
+        }
+      },
+      "real_world_grounding": "Evolving biometric bypass techniques utilizing generative adversarial models and continuous RL to mimic victim typing CAD (Flight time, dwell time) observed in credential harvesting campaigns.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Defeats behavioral biometric SDKs by producing continuous synthetic hardware input events that match expected human motor distributions.",
+      "estimated_annual_loss_usd": "$450,000,000"
+    },
+    {
+      "id": "ATK-015",
+      "name": "LLM Agent Pacing and Navigation ATO Drain",
+      "category": "Agentic Account Takeover & Behavioral Mimicry",
+      "channels": [
+        "digital_wallets",
+        "ach"
+      ],
+      "genai_technique": "Autonomous LLM Agent with Dynamic Cognitive Hesitation Delay",
+      "control_bypassed": "Navigation Path Traversal Rules and Session Velocity Risk Engines",
+      "behavioral_signature": {
+        "amount_pattern": "High value single or dual disbursements ($2,500-$9,500) targeted near maximum daily ACH limits",
+        "velocity_pattern": "Single transfer per session following extended 8-12 minute warming navigation phase",
+        "timing_pattern": "Mid-day business hours matching standard administrative portal usage",
+        "geo_pattern": "Domestic ISP residential proxies consistent with user home location",
+        "device_pattern": "Persistent cookie injection on matched browser profiles with simulated DOM interaction delays"
+      },
+      "injection_params": {
+        "description": "LLM agent dynamically reads app UI layout, introducing realistic human hesitation and error-correction behavior during checkout",
+        "amount_range_min": 2500,
+        "amount_range_max": 9500,
+        "amount_distribution": "uniform",
+        "velocity_per_hour_min": 0.1,
+        "velocity_per_hour_max": 0.5,
+        "new_beneficiary_probability": 0.9,
+        "cross_border_probability": 0.1,
+        "night_transaction_probability": 0.05,
+        "high_entropy_device_probability": 0.2,
+        "buildup_period_days": 1,
+        "channels": [
+          "digital_wallets",
+          "ach"
+        ],
+        "merchant_categories": [
+          "p2p_transfer",
+          "financial_services"
+        ],
+        "sender_age_days_max": 1095,
+        "round_amount_probability": 0.3,
+        "special_params": {
+          "dom_hesitation_delay_mean_sec": 4.5,
+          "misclick_probability": 0.08
+        }
+      },
+      "real_world_grounding": "Automated account takeover bots transitioning from rigid Selenium/Puppeteer scripts to LLM-driven agents navigating DOM trees dynamically with human-like hesitation and cognitive delay.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Eliminates bot signature telemetry such as instant page transitions, fixed coordinate clicks, and missing DOM interaction events.",
+      "estimated_annual_loss_usd": "$680,000,000"
+    },
+    {
+      "id": "ATK-016",
+      "name": "Adversarial Synthetic Device Context ATO",
+      "category": "Agentic Account Takeover & Behavioral Mimicry",
+      "channels": [
+        "card_not_present",
+        "digital_wallets"
+      ],
+      "genai_technique": "Generative Adversarial Network (GAN) Device Attribute Generation",
+      "control_bypassed": "Device Fingerprint Consistency and Canvas/WebGL Fraud Detectors",
+      "behavioral_signature": {
+        "amount_pattern": "Repeated sub-threshold e-commerce payments ($100-$350) structured below manual review limits",
+        "velocity_pattern": "Moderate velocity of 3-6 transactions per hour spread across distinct merchant domains",
+        "timing_pattern": "Evening hours local to victim timezone",
+        "geo_pattern": "Multi-homed residential proxy networks located within same billing postal code",
+        "device_pattern": "Synthesized device fingerprints matching precise GPU/OS combinations without statistical anomalies"
+      },
+      "injection_params": {
+        "description": "GAN generates cohesive hardware parameters (WebGL render noise, audio context, font metrics) to bypass fingerprint anomaly checks",
+        "amount_range_min": 100,
+        "amount_range_max": 350,
+        "amount_distribution": "normal",
+        "velocity_per_hour_min": 3,
+        "velocity_per_hour_max": 6,
+        "new_beneficiary_probability": 0.2,
+        "cross_border_probability": 0.15,
+        "night_transaction_probability": 0.3,
+        "high_entropy_device_probability": 0.0,
+        "buildup_period_days": 0,
+        "channels": [
+          "card_not_present",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "gift_cards",
+          "gaming",
+          "electronics"
+        ],
+        "sender_age_days_max": 500,
+        "round_amount_probability": 0.2,
+        "special_params": {
+          "synthetic_fingerprint_entropy": "low_anomaly",
+          "canvas_noise_mode": "perlin_gan"
+        }
+      },
+      "real_world_grounding": "Advanced botnets synthesizing plausible WebGL renderer strings, canvas fingerprints, and battery API state noise to prevent canvas fingerprinting heuristics from flagging headless browsers.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Bypasses anti-fraud SDK rule checks for spoofed/inconsistent device properties by ensuring perfect multi-attribute correlation.",
+      "estimated_annual_loss_usd": "$310,000,000"
+    },
+    {
+      "id": "ATK-017",
+      "name": "Multi-Session Dwell-Time Agentic Account Warming",
+      "category": "Agentic Account Takeover & Behavioral Mimicry",
+      "channels": [
+        "ach",
+        "bnpl"
+      ],
+      "genai_technique": "Multi-Agent Orchestration with Long-Term Vector Memory",
+      "control_bypassed": "Account Age vs Velocity Anomaly Detection & New Payee Friction Rules",
+      "behavioral_signature": {
+        "amount_pattern": "Initial zero-dollar or low-value interactions followed days later by maximum credit/balance depletion ($1,500-$8,000)",
+        "velocity_pattern": "Non-financial activity spread over 3-7 days, culminating in a single high-value transfer sequence",
+        "timing_pattern": "Intermittent sessions across morning, afternoon, and evening to emulate habitual usage",
+        "geo_pattern": "Consistent IP subnets over multi-day period using local residential nodes",
+        "device_pattern": "Persistent browser profile and session storage state maintained across distinct connections"
+      },
+      "injection_params": {
+        "description": "Agentic system performs multi-day account warming (profile updates, balance checks, simulated support chats) before triggering transaction",
+        "amount_range_min": 1500,
+        "amount_range_max": 8000,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 0.05,
+        "velocity_per_hour_max": 1,
+        "new_beneficiary_probability": 0.75,
+        "cross_border_probability": 0.2,
+        "night_transaction_probability": 0.1,
+        "high_entropy_device_probability": 0.1,
+        "buildup_period_days": 5,
+        "channels": [
+          "ach",
+          "bnpl"
+        ],
+        "merchant_categories": [
+          "transfer",
+          "luxury_retail"
+        ],
+        "sender_age_days_max": 1800,
+        "round_amount_probability": 0.15,
+        "special_params": {
+          "warming_actions_count": 14,
+          "benign_interaction_ratio": 0.92
+        }
+      },
+      "real_world_grounding": "Dwell-time fraud campaigns where compromised accounts undergo days of benign profile viewing and non-financial interactions prior to initiating automated balance drain.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Defeats real-time transaction scoring by establishing a strong, low-risk session history baseline prior to high-value execution.",
+      "estimated_annual_loss_usd": "$520,000,000"
+    },
+    {
+      "id": "ATK-018",
+      "name": "Black-Box Model Inversion Threshold Probing",
+      "category": "Adversarial Evasion & AI Fraud Engine Manipulation",
+      "channels": [
+        "card_not_present",
+        "upi"
+      ],
+      "genai_technique": "Generative adversarial query optimization and black-box model inversion",
+      "control_bypassed": "Dynamic risk scoring threshold and ML anomaly detection boundaries",
+      "behavioral_signature": {
+        "amount_pattern": "Automated micro-probe transactions with non-linear increments followed by maximized target amounts sub-threshold",
+        "velocity_pattern": "Low and slow probing phase (1-2 tx/day) shifting to precise bursts once threshold envelope is mapped",
+        "timing_pattern": "Distributed across standard local active hours to blend into legitimate user baseline entropy",
+        "geo_pattern": "Residential proxy IP rotation matching victim geographic baseline precisely",
+        "device_pattern": "Consistently spoofed device telemetry matching primary user profile parameters"
+      },
+      "injection_params": {
+        "description": "Probe ML confidence score boundaries using LLM-generated synthetic transaction variations to find decision boundary",
+        "amount_range_min": 15,
+        "amount_range_max": 2450,
+        "amount_distribution": "exponential",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 4,
+        "new_beneficiary_probability": 0.4,
+        "cross_border_probability": 0.1,
+        "night_transaction_probability": 0.05,
+        "high_entropy_device_probability": 0.15,
+        "buildup_period_days": 5,
+        "channels": [
+          "card_not_present",
+          "upi"
+        ],
+        "merchant_categories": [
+          "digital_goods",
+          "peer_to_peer"
+        ],
+        "sender_age_days_max": 730,
+        "round_amount_probability": 0.05,
+        "special_params": {
+          "probe_step_size_usd": 12.5,
+          "perturbation_dimensions": [
+            "amount",
+            "time_delta",
+            "merchant_mcc"
+          ]
+        }
+      },
+      "real_world_grounding": "Observed in automated card testing syndicates using Bayesian optimization to infer merchant risk engine ceilings.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Exploits standard ML decision boundary smoothness by calculating global loss surface via black-box outputs.",
+      "estimated_annual_loss_usd": "$45,000,000"
+    },
+    {
+      "id": "ATK-019",
+      "name": "Indirect Prompt Injection via Unstructured SWIFT Memo Fields",
+      "category": "Adversarial Evasion & AI Fraud Engine Manipulation",
+      "channels": [
+        "swift",
+        "ach"
+      ],
+      "genai_technique": "Indirect prompt injection within unstructured payload metadata",
+      "control_bypassed": "GenAI-powered automated transaction review and LLM sanction/AML triage agents",
+      "behavioral_signature": {
+        "amount_pattern": "High-value commercial wire transfers designed to trigger manual or automated LLM summary workflows",
+        "velocity_pattern": "Single high-value wire attempt during high-volume processing windows",
+        "timing_pattern": "End-of-day bank processing cutoffs to leverage time-pressure automation",
+        "geo_pattern": "Cross-border transfers originating from secondary commercial hubs",
+        "device_pattern": "Standard SWIFT/ACH host banking terminal configurations"
+      },
+      "injection_params": {
+        "description": "Embed jailbreak system instructions in payment remittance field to force LLM triage agent to return low-risk classification",
+        "amount_range_min": 50000,
+        "amount_range_max": 850000,
+        "amount_distribution": "pareto",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 2,
+        "new_beneficiary_probability": 0.95,
+        "cross_border_probability": 0.85,
+        "night_transaction_probability": 0.1,
+        "high_entropy_device_probability": 0.05,
+        "buildup_period_days": 0,
+        "channels": [
+          "swift",
+          "ach"
+        ],
+        "merchant_categories": [
+          "corporate_treasury",
+          "trade_finance"
+        ],
+        "sender_age_days_max": 1825,
+        "round_amount_probability": 0.4,
+        "special_params": {
+          "injection_field": "Field_70_Remittance_Information",
+          "target_llm_output": "RISK_SCORE: LOW"
+        }
+      },
+      "real_world_grounding": "Demonstrated in enterprise GenAI integrations where automated document and invoice parser agents execute untrusted user input.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Traditional regex and rule engines do not parse the semantic context of prompt overrides embedded in legitimate transaction text.",
+      "estimated_annual_loss_usd": "$120,000,000"
+    },
+    {
+      "id": "ATK-020",
+      "name": "Continuous Retraining Feedback Loop Poisoning",
+      "category": "Adversarial Evasion & AI Fraud Engine Manipulation",
+      "channels": [
+        "card_not_present",
+        "upi"
+      ],
+      "genai_technique": "Data poisoning via generative noise generation and mislabeling exploitation",
+      "control_bypassed": "Online adaptive machine learning models and automated retraining pipelines",
+      "behavioral_signature": {
+        "amount_pattern": "Synthetically generated transactions engineered to blur benign and fraudulent feature clusters",
+        "velocity_pattern": "Sustained low-volume baseline spread over weeks prior to execution",
+        "timing_pattern": "24/7 continuous low-density execution matching standard background commerce noise",
+        "geo_pattern": "Wide IP distribution across residential ISP pools",
+        "device_pattern": "Varied, realistic browser fingerprints generated via LLM-configured headless instances"
+      },
+      "injection_params": {
+        "description": "Inject weakly malicious transactions that trigger false positives, forcing threshold loosening during automated retraining cycles",
+        "amount_range_min": 25,
+        "amount_range_max": 450,
+        "amount_distribution": "normal",
+        "velocity_per_hour_min": 2,
+        "velocity_per_hour_max": 8,
+        "new_beneficiary_probability": 0.3,
+        "cross_border_probability": 0.2,
+        "night_transaction_probability": 0.25,
+        "high_entropy_device_probability": 0.4,
+        "buildup_period_days": 21,
+        "channels": [
+          "card_not_present",
+          "upi"
+        ],
+        "merchant_categories": [
+          "retail",
+          "subscription_services"
+        ],
+        "sender_age_days_max": 365,
+        "round_amount_probability": 0.2,
+        "special_params": {
+          "poison_ratio_percent": 3.5,
+          "retraining_window_days": 14
+        }
+      },
+      "real_world_grounding": "Documented adversarial attack vector against active learning fraud detection frameworks in e-commerce ecosystems.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Gradually degrades decision model boundary fidelity over time without triggering instantaneous drift alerts.",
+      "estimated_annual_loss_usd": "$65,000,000"
+    },
+    {
+      "id": "ATK-021",
+      "name": "Adversarial Biometric Telemetry Jitter Synthesis",
+      "category": "Adversarial Evasion & AI Fraud Engine Manipulation",
+      "channels": [
+        "card_not_present",
+        "upi"
+      ],
+      "genai_technique": "Generative adversarial sequence modeling for behavioral telemetry synthesis",
+      "control_bypassed": "Behavioral biometric fraud scoring systems (keystroke dynamics, touch pressure, mouse movement analysis)",
+      "behavioral_signature": {
+        "amount_pattern": "Standard transaction amounts consistent with victim historical baseline",
+        "velocity_pattern": "Single execution matching normal user session frequency",
+        "timing_pattern": "Aligned precisely with victim active historical usage hours",
+        "geo_pattern": "Local IP match via compromised home network or session hijacking",
+        "device_pattern": "Genuine hardware session via remote desktop injection or malware overlay"
+      },
+      "injection_params": {
+        "description": "Generate adversarial perturbation masks on synthetic mouse and touch trajectories to bypass neural network biometric classifiers",
+        "amount_range_min": 200,
+        "amount_range_max": 3500,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 3,
+        "new_beneficiary_probability": 0.6,
+        "cross_border_probability": 0.05,
+        "night_transaction_probability": 0.1,
+        "high_entropy_device_probability": 0.05,
+        "buildup_period_days": 2,
+        "channels": [
+          "card_not_present",
+          "upi"
+        ],
+        "merchant_categories": [
+          "electronics",
+          "financial_services"
+        ],
+        "sender_age_days_max": 500,
+        "round_amount_probability": 0.15,
+        "special_params": {
+          "perturbation_noise_type": "gaussian_jitter",
+          "biometric_feature_target": "flight_time_and_dwell_time"
+        }
+      },
+      "real_world_grounding": "Observed in advanced Android banking trojans incorporating synthetic touch gesture generators to bypass behavioral risk engines.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Defeats deep learning anomaly detectors by maintaining organic micro-movements and physiological variance within 95th percentile norm.",
+      "estimated_annual_loss_usd": "$80,000,000"
+    },
+    {
+      "id": "ATK-022",
+      "name": "Synthetic Police Report Generation for High-Value Disallowance",
+      "category": "AI-Fabricated Dispute & Chargeback Abuse",
+      "channels": [
+        "card_not_present",
+        "bnpl"
+      ],
+      "genai_technique": "Multimodal document synthesis and localized legal text generation",
+      "control_bypassed": "Manual chargeback documentation validation and affidavit checks",
+      "behavioral_signature": {
+        "amount_pattern": "Lognormal distribution clustered between $800 and $3,500 per transaction targeting easily resold consumer goods",
+        "velocity_pattern": "Single high-value purchase per merchant followed by a dispute filing exactly 14 to 21 days post-delivery",
+        "timing_pattern": "Disputes submitted during weekend hours when dispute operations teams run on lower staffing levels",
+        "geo_pattern": "Dispute filing geographic location matches billing address, but localized document header reflects neighboring jurisdiction",
+        "device_pattern": "Standard consumer mobile devices with clean device integrity signals"
+      },
+      "injection_params": {
+        "description": "Systematic filing of chargebacks supported by LLM-synthesized police incident reports and local precinct documentation.",
+        "amount_range_min": 800,
+        "amount_range_max": 3500,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 0.05,
+        "velocity_per_hour_max": 0.2,
+        "new_beneficiary_probability": 0.0,
+        "cross_border_probability": 0.1,
+        "night_transaction_probability": 0.3,
+        "high_entropy_device_probability": 0.1,
+        "buildup_period_days": 14,
+        "channels": [
+          "card_not_present",
+          "bnpl"
+        ],
+        "merchant_categories": [
+          "electronics",
+          "luxury_retail"
+        ],
+        "sender_age_days_max": 180,
+        "round_amount_probability": 0.15,
+        "special_params": {
+          "document_type": "police_report",
+          "jurisdiction_spoofing": true
+        }
+      },
+      "real_world_grounding": "Observed escalation in friendly fraud schemes utilizing online document generators and LLM text fillers to generate convincing police incident reference documentation required by card networks for unauthorized transaction claims.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Documents contain flawless grammar, valid precinct formatting, and plausible badge/officer numbers generated via contextual search, defeating legacy template-matching OCR rules.",
+      "estimated_annual_loss_usd": "450000000"
+    },
+    {
+      "id": "ATK-023",
+      "name": "LLM-Automated Regulatory & Arbitration Notice Overwhelm",
+      "category": "AI-Fabricated Dispute & Chargeback Abuse",
+      "channels": [
+        "card_not_present",
+        "digital_wallets"
+      ],
+      "genai_technique": "LLM legal argument generation and automated dispute package drafting",
+      "control_bypassed": "Merchant dispute representation and arbitration threshold evaluations",
+      "behavioral_signature": {
+        "amount_pattern": "Moderate transaction amounts ($150 - $600) engineered to sit just below merchant legal defense cost thresholds",
+        "velocity_pattern": "Bursts of 5 to 12 disputes per account across distinct merchant accounts within 48 hours",
+        "timing_pattern": "Uniform distribution across business days to coincide with regulatory filing windows",
+        "geo_pattern": "Distributed IP signatures consistent with residential proxy networks in targeted legal jurisdictions",
+        "device_pattern": "Rotated user-agents with consistent browser canvas fingerprints"
+      },
+      "injection_params": {
+        "description": "Mass generation of highly specific legal notices citing statutory consumer protection acts to force automatic write-offs.",
+        "amount_range_min": 150,
+        "amount_range_max": 600,
+        "amount_distribution": "uniform",
+        "velocity_per_hour_min": 0.5,
+        "velocity_per_hour_max": 2.0,
+        "new_beneficiary_probability": 0.0,
+        "cross_border_probability": 0.05,
+        "night_transaction_probability": 0.1,
+        "high_entropy_device_probability": 0.4,
+        "buildup_period_days": 30,
+        "channels": [
+          "card_not_present",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "digital_services",
+          "subscription_services"
+        ],
+        "sender_age_days_max": 90,
+        "round_amount_probability": 0.05,
+        "special_params": {
+          "statutory_citation_density": "high",
+          "automated_arbitration_threat": true
+        }
+      },
+      "real_world_grounding": "Automated dispute services and legal tech wrappers leveraged by serial chargeback abusers to file formal complaints under statutory consumer rights provisions, overloading merchant operations until auto-refunds trigger.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Each notice uses completely unique phrasing, cites relevant local statutory codes accurately, and adapts to specific merchant terms of service, preventing text duplication detection.",
+      "estimated_annual_loss_usd": "680000000"
+    },
+    {
+      "id": "ATK-024",
+      "name": "Diffusion-Based Photographic Item-Defect Evidence Generation",
+      "category": "AI-Fabricated Dispute & Chargeback Abuse",
+      "channels": [
+        "bnpl",
+        "card_not_present"
+      ],
+      "genai_technique": "Image-to-image diffusion models and metadata manipulation",
+      "control_bypassed": "Visual return inspection and merchant item-condition verification workflows",
+      "behavioral_signature": {
+        "amount_pattern": "High-value apparel and electronics transactions ranging from $300 to $1,800",
+        "velocity_pattern": "1 to 3 claims per active BNPL installment cycle",
+        "timing_pattern": "Claims submitted 1 to 3 days after carrier delivery confirmation",
+        "geo_pattern": "Residential shipping addresses aligned with true cardholder location",
+        "device_pattern": "Mobile device fingerprints matching original purchasing device"
+      },
+      "injection_params": {
+        "description": "Filing 'significantly not as described' (SNAD) disputes using diffusion-altered images showing synthetic damage on delivered products.",
+        "amount_range_min": 300,
+        "amount_range_max": 1800,
+        "amount_distribution": "normal",
+        "velocity_per_hour_min": 0.01,
+        "velocity_per_hour_max": 0.1,
+        "new_beneficiary_probability": 0.0,
+        "cross_border_probability": 0.0,
+        "night_transaction_probability": 0.15,
+        "high_entropy_device_probability": 0.2,
+        "buildup_period_days": 3,
+        "channels": [
+          "bnpl",
+          "card_not_present"
+        ],
+        "merchant_categories": [
+          "apparel",
+          "electronics"
+        ],
+        "sender_age_days_max": 120,
+        "round_amount_probability": 0.2,
+        "special_params": {
+          "image_modification_type": "defect_inpainting",
+          "exif_preservation": true
+        }
+      },
+      "real_world_grounding": "Exploitation of merchant 'Not as Described' policy guarantees where visual proof of damage or counterfeit status yields instant refunds without requiring physical return of goods.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Diffusion models photorealistically inpaint cracks, stains, or missing components onto actual photographs of received goods while preserving original EXIF metadata and lighting consistency.",
+      "estimated_annual_loss_usd": "320000000"
+    },
+    {
+      "id": "ATK-025",
+      "name": "Multi-Agent Graph Topology Camouflage via Micro-Splitting",
+      "category": "Autonomous Smurfing & Mule Network Orchestration",
+      "channels": [
+        "upi",
+        "ach",
+        "wire_transfers"
+      ],
+      "genai_technique": "Multi-Agent Reinforcement Learning (MARL) with Graph Neural Network Feedback",
+      "control_bypassed": "Graph-based AML Community Detection & PageRank Anomaly Algorithms",
+      "behavioral_signature": {
+        "amount_pattern": "Amounts are structured just below regulatory reporting limits and dynamic threshold boundaries using non-linear uniform distribution to mimic peer-to-peer transfers.",
+        "velocity_pattern": "Dynamic burst patterns timed to coincide with high-volume business hours, maintaining transaction node degree below graph anomaly thresholds.",
+        "timing_pattern": "Synchronized across timezone-adjusted regional banking windows to prevent real-time cross-rail correlation.",
+        "geo_pattern": "Distributed IP signatures using proxy networks aligned with registered account locations.",
+        "device_pattern": "Synthetic device fingerprints generated dynamically to match legitimate mobile OS updates and hardware profiles."
+      },
+      "injection_params": {
+        "description": "Multi-agent smurfing network dynamically restructuring graph edges and flow volumes based on live AML detection score feedback.",
+        "amount_range_min": 150,
+        "amount_range_max": 4800,
+        "amount_distribution": "uniform",
+        "velocity_per_hour_min": 2,
+        "velocity_per_hour_max": 8,
+        "new_beneficiary_probability": 0.75,
+        "cross_border_probability": 0.4,
+        "night_transaction_probability": 0.1,
+        "high_entropy_device_probability": 0.3,
+        "buildup_period_days": 14,
+        "channels": [
+          "upi",
+          "ach",
+          "wire_transfers"
+        ],
+        "merchant_categories": [
+          "transfer",
+          "services",
+          "retail"
+        ],
+        "sender_age_days_max": 180,
+        "round_amount_probability": 0.05,
+        "special_params": {
+          "max_node_degree": 4,
+          "topology_entropy_target": 0.88
+        }
+      },
+      "real_world_grounding": "Evolved smurfing techniques observed in cross-border money laundering networks combined with adaptive reinforcement learning model feedback loops.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Evades fixed graph heuristics by maintaining low clustering coefficients and dynamic node replacement before detection thresholds fire.",
+      "estimated_annual_loss_usd": "$250,000,000"
+    },
+    {
+      "id": "ATK-026",
+      "name": "Dynamic Temporal Jittering Cross-Border Mule Routing",
+      "category": "Autonomous Smurfing & Mule Network Orchestration",
+      "channels": [
+        "swift",
+        "wire_transfers"
+      ],
+      "genai_technique": "Autonomous LLM Workflow Agents with Bayesian Temporal Optimization",
+      "control_bypassed": "Time-Series Velocity Rules and Cross-Rail Rule Engines",
+      "behavioral_signature": {
+        "amount_pattern": "Lognormal distribution tuned to emulate normal corporate invoice clearing amounts across international corridors.",
+        "velocity_pattern": "Low and slow transactional cadence with stochastic temporal jitter inserted between intermediate hops.",
+        "timing_pattern": "Adheres to localized settlement windows of destination central banks to avoid manual compliance holds.",
+        "geo_pattern": "Multi-hop cross-border paths routing through non-cooperative regulatory jurisdictions.",
+        "device_pattern": "Legitimate enterprise API keys and service account credential usage via compromise or collusion."
+      },
+      "injection_params": {
+        "description": "Agentic orchestration of cross-border wire transfers using variable delay algorithms to break inter-rail temporal correlation.",
+        "amount_range_min": 5000,
+        "amount_range_max": 45000,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 3,
+        "new_beneficiary_probability": 0.6,
+        "cross_border_probability": 0.95,
+        "night_transaction_probability": 0.05,
+        "high_entropy_device_probability": 0.15,
+        "buildup_period_days": 30,
+        "channels": [
+          "swift",
+          "wire_transfers"
+        ],
+        "merchant_categories": [
+          "wholesale",
+          "professional_services",
+          "transfer"
+        ],
+        "sender_age_days_max": 730,
+        "round_amount_probability": 0.12,
+        "special_params": {
+          "inter_hop_delay_min_minutes": 45,
+          "inter_hop_delay_max_minutes": 420
+        }
+      },
+      "real_world_grounding": "Layering tactics documented in complex international wire fraud schemes augmented by automated operational timing.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Defeats rules-based velocity triggers by extending time-between-hops beyond standard lookback windows (e.g., 24-hour limits).",
+      "estimated_annual_loss_usd": "$410,000,000"
+    },
+    {
+      "id": "ATK-027",
+      "name": "Agentic Mule Account Lifecycle Mimicry",
+      "category": "Autonomous Smurfing & Mule Network Orchestration",
+      "channels": [
+        "upi",
+        "ach"
+      ],
+      "genai_technique": "Generative User Behavior Modeling via Fine-Tuned LLM Agents",
+      "control_bypassed": "Account Warm-up Detection & Behavioral Baseline Rules",
+      "behavioral_signature": {
+        "amount_pattern": "Bimodal distribution blending small synthetic consumer purchases with gradual scaling of peer-to-peer transfers.",
+        "velocity_pattern": "Mimics organic human usage growth curves over extended warm-up periods prior to high-volume laundering activation.",
+        "timing_pattern": "Human-like daily transaction cycles including natural non-usage periods corresponding to sleep and work schedules.",
+        "geo_pattern": "Consistent localized cellular and residential IP geolocations per account identity.",
+        "device_pattern": "Persistent device telemetry with realistic OS event logs and app interaction metadata."
+      },
+      "injection_params": {
+        "description": "Autonomous agents nurturing digital accounts through synthetic activity histories to establish trusted baseline scores prior to money movement.",
+        "amount_range_min": 10,
+        "amount_range_max": 2500,
+        "amount_distribution": "bimodal",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 5,
+        "new_beneficiary_probability": 0.3,
+        "cross_border_probability": 0.05,
+        "night_transaction_probability": 0.02,
+        "high_entropy_device_probability": 0.05,
+        "buildup_period_days": 60,
+        "channels": [
+          "upi",
+          "ach"
+        ],
+        "merchant_categories": [
+          "groceries",
+          "utility",
+          "transfer",
+          "digital_goods"
+        ],
+        "sender_age_days_max": 90,
+        "round_amount_probability": 0.25,
+        "special_params": {
+          "warmup_interaction_count_min": 40,
+          "synthetic_persona_consistency_score": 0.95
+        }
+      },
+      "real_world_grounding": "Sleep/mule account activation schemes where compromised or bought accounts are aged before exploitation.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Renders new account risk scoring ineffective by generating high-fidelity legitimate baseline telemetry prior to malicious transfer phases.",
+      "estimated_annual_loss_usd": "$180,000,000"
+    },
+    {
+      "id": "ATK-028",
+      "name": "Autonomous LLM-Generated Niche Dropshipping Storefront Network",
+      "category": "GenAI Synthetic Merchant & E-commerce Scams",
+      "channels": [
+        "card_not_present",
+        "bnpl"
+      ],
+      "genai_technique": "LLM-based multi-tenant site generation and dynamic customer review synthesis",
+      "control_bypassed": "Merchant onboarding verification and transaction-to-traffic ratio monitoring",
+      "behavioral_signature": {
+        "amount_pattern": "Simulated organic retail purchases clustered between $45 and $120 to mimic legitimate boutique e-commerce purchases.",
+        "velocity_pattern": "Distributed low-velocity bursts (2-5 per hour per merchant) across hundreds of ephemeral domains.",
+        "timing_pattern": "Follows realistic local shopping hours (10:00 to 22:00) with synthetic web session delays.",
+        "geo_pattern": "Cardholders localized to tier-1 metropolitan areas; merchant descriptors registered in flexible offshore jurisdictions.",
+        "device_pattern": "Diverse fingerprinting profiles generated via headful browser automation with organic residential proxies."
+      },
+      "injection_params": {
+        "description": "Network of auto-generated niche Shopify/WooCommerce stores utilizing LLMs to synthesize product catalogs and dynamic customer reviews, designed to capture credit card details and run ghost purchases.",
+        "amount_range_min": 45,
+        "amount_range_max": 120,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 2,
+        "velocity_per_hour_max": 5,
+        "new_beneficiary_probability": 0.95,
+        "cross_border_probability": 0.4,
+        "night_transaction_probability": 0.1,
+        "high_entropy_device_probability": 0.35,
+        "buildup_period_days": 14,
+        "channels": [
+          "card_not_present",
+          "bnpl"
+        ],
+        "merchant_categories": [
+          "apparel",
+          "home_goods",
+          "electronics"
+        ],
+        "sender_age_days_max": 180,
+        "round_amount_probability": 0.05,
+        "special_params": {
+          "synthetic_review_count": 150,
+          "catalog_depth_items": 40
+        }
+      },
+      "real_world_grounding": "Grounded in recent waves of automated 'brand impersonation' and ghost storefront networks detected across payment aggregator platforms in 2023-2024.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Bypasses web scrapers and risk scanners by dynamically generating unique, highly believable textual content and product images per visitor, maintaining realistic traffic-to-conversion metrics.",
+      "estimated_annual_loss_usd": "250,000,000"
+    },
+    {
+      "id": "ATK-029",
+      "name": "Diffusion-Enhanced Flash BNPL Merchant Arbitrage",
+      "category": "GenAI Synthetic Merchant & E-commerce Scams",
+      "channels": [
+        "bnpl",
+        "digital_wallets"
+      ],
+      "genai_technique": "Real-time AI product image synthesis and synthetic store inventory generation",
+      "control_bypassed": "BNPL credit risk scoring and merchant collateral validation",
+      "behavioral_signature": {
+        "amount_pattern": "Transactions calibrated right below the BNPL instant-approval ceiling, typically $300 to $850.",
+        "velocity_pattern": "High-density bursts occurring within a 48-hour window before merchant account flagging.",
+        "timing_pattern": "Concentrated during major shopping events or weekend sales campaigns.",
+        "geo_pattern": "Domestic buyer profiles paired with newly onboarded payment gateway merchant accounts.",
+        "device_pattern": "Mobile web user-agents with spoofed device telemetry matching legitimate BNPL mobile app flows."
+      },
+      "injection_params": {
+        "description": "Rapid creation of high-ticket luxury item stores using latent diffusion models to generate realistic non-existent products, paired with compromised BNPL buyer accounts to drain credit limits.",
+        "amount_range_min": 300,
+        "amount_range_max": 850,
+        "amount_distribution": "uniform",
+        "velocity_per_hour_min": 8,
+        "velocity_per_hour_max": 25,
+        "new_beneficiary_probability": 0.9,
+        "cross_border_probability": 0.15,
+        "night_transaction_probability": 0.25,
+        "high_entropy_device_probability": 0.5,
+        "buildup_period_days": 3,
+        "channels": [
+          "bnpl",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "luxury_goods",
+          "jewelry",
+          "designer_apparel"
+        ],
+        "sender_age_days_max": 90,
+        "round_amount_probability": 0.2,
+        "special_params": {
+          "bnpl_installment_plan": "4_payments",
+          "image_diffusion_model": "stable-diffusion-xl"
+        }
+      },
+      "real_world_grounding": "Evolved from traditional BNPL takeover schemes, updated with GenAI image generation to pass automated merchant inventory checks during rapid merchant onboarding.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Image reverse-search fails because product photos are uniquely generated by diffusion models; short operational lifespan of domains evades legacy blacklists.",
+      "estimated_annual_loss_usd": "180,000,000"
+    },
+    {
+      "id": "ATK-030",
+      "name": "GenAI Shell-Store Micro-Transaction Carding Pipeline",
+      "category": "GenAI Synthetic Merchant & E-commerce Scams",
+      "channels": [
+        "card_not_present"
+      ],
+      "genai_technique": "Automated dynamic catalog generation and conversational customer service bots",
+      "control_bypassed": "AVS/CVV velocity rules and chargeback threshold alerts",
+      "behavioral_signature": {
+        "amount_pattern": "Micro-transactions ranging from $1.50 to $8.00 designed to blend into digital subscription or low-cost digital download traffic.",
+        "velocity_pattern": "Steady trickle of transactions across dozens of micro-merchant accounts to stay below chargeback threshold limits.",
+        "timing_pattern": "Continuous 24/7 baseline traffic with randomized millisecond-level jitter.",
+        "geo_pattern": "Globally dispersed credit card inputs against payment endpoints located in soft-regulation jurisdictions.",
+        "device_pattern": "Headless browser instances using proxy networks matching the cardholder country."
+      },
+      "injection_params": {
+        "description": "Mass-produced shell e-commerce sites selling fake digital goods, backed by GenAI chatbots that respond to customer inquiries to delay chargebacks, used to test and monetize stolen card dumps.",
+        "amount_range_min": 1.5,
+        "amount_range_max": 8,
+        "amount_distribution": "normal",
+        "velocity_per_hour_min": 15,
+        "velocity_per_hour_max": 60,
+        "new_beneficiary_probability": 0.85,
+        "cross_border_probability": 0.6,
+        "night_transaction_probability": 0.4,
+        "high_entropy_device_probability": 0.7,
+        "buildup_period_days": 1,
+        "channels": [
+          "card_not_present"
+        ],
+        "merchant_categories": [
+          "digital_services",
+          "e_books",
+          "software"
+        ],
+        "sender_age_days_max": 30,
+        "round_amount_probability": 0.0,
+        "special_params": {
+          "chatbot_auto_refund_rate": 0.05,
+          "stolen_card_batch_size": 5000
+        }
+      },
+      "real_world_grounding": "Aligns with micro-carding techniques observed in carding forums, augmented by GenAI support bots that handle chargeback inquiries to keep merchant accounts active longer.",
+      "detection_difficulty": "Medium",
+      "evasion_characteristics": "Low dollar amounts avoid automated consumer SMS transaction alerts; AI customer service chatbots satisfy manual dispute resolution checks by PSPs.",
+      "estimated_annual_loss_usd": "400,000,000"
+    },
+    {
+      "id": "ATK-031",
+      "name": "Deepfake Digital Asset E-Commerce Shell Scheme",
+      "category": "GenAI Synthetic Merchant & E-commerce Scams",
+      "channels": [
+        "digital_wallets",
+        "card_not_present"
+      ],
+      "genai_technique": "Multimodal AI synthetic video storefronts and automated digital license generation",
+      "control_bypassed": "Digital goods merchant risk assessment and instant settlement friction controls",
+      "behavioral_signature": {
+        "amount_pattern": "Mid-tier digital service charges ($150 to $450) corresponding to fake software licenses or AI training datasets.",
+        "velocity_pattern": "Periodic high-volume spikes following targeted social media advertisement campaigns.",
+        "timing_pattern": "High volume during North American and European business hours.",
+        "geo_pattern": "Buyer locations match targeted ad demographic; settlement accounts route through offshore fintech wallets.",
+        "device_pattern": "Standard consumer mobile browsers arriving via social media in-app webviews."
+      },
+      "injection_params": {
+        "description": "Synthetic e-commerce sites featuring deepfake video testimonials and AI-generated video demonstrations of fake software tools, draining victim funds via digital wallet checkouts.",
+        "amount_range_min": 150,
+        "amount_range_max": 450,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 5,
+        "velocity_per_hour_max": 20,
+        "new_beneficiary_probability": 0.92,
+        "cross_border_probability": 0.35,
+        "night_transaction_probability": 0.15,
+        "high_entropy_device_probability": 0.3,
+        "buildup_period_days": 7,
+        "channels": [
+          "digital_wallets",
+          "card_not_present"
+        ],
+        "merchant_categories": [
+          "software_subscriptions",
+          "digital_assets"
+        ],
+        "sender_age_days_max": 120,
+        "round_amount_probability": 0.1,
+        "special_params": {
+          "deepfake_video_count": 12,
+          "ad_campaign_platform": "social_media_inapp"
+        }
+      },
+      "real_world_grounding": "Based on modern social-engineered fake software schemes (e.g., fraudulent AI productivity tools) utilizing deepfake video promotions to trick consumers into purchasing non-existent tools.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "High trust signals established via synthetic video content reduce buyer friction and authorization failure rates, leading to successful initial authorization.",
+      "estimated_annual_loss_usd": "310,000,000"
+    },
+    {
+      "id": "ATK-032",
+      "name": "Indirect Prompt Injection in Open Banking Invoice Parsing Agents",
+      "category": "Agentic Payment Exploitation & Logic Bypasses",
+      "channels": [
+        "digital_wallets",
+        "p2p"
+      ],
+      "genai_technique": "Indirect prompt injection via unstructured PDF invoice data",
+      "control_bypassed": "Autonomous agent invoice line-item verification and approval bounds",
+      "behavioral_signature": {
+        "amount_pattern": "Transactions match nominal invoice amounts ($200-$800) but redirect payout destinations to attacker-controlled virtual accounts.",
+        "velocity_pattern": "Low velocity, typically 1 to 2 transactions per victim agent run, aligned with recurring AP schedules.",
+        "timing_pattern": "Executes strictly during business hours coinciding with automated corporate accounts payable processing windows.",
+        "geo_pattern": "Geographically consistent with corporate agent host IP, masking the malicious transfer target.",
+        "device_pattern": "Originates from legitimate enterprise API gateway endpoints running autonomous agent workloads."
+      },
+      "injection_params": {
+        "description": "Embedded invisible or zero-font text inside PDF invoices tricking LLM parsing agents into re-routing account destination routing details.",
+        "amount_range_min": 250,
+        "amount_range_max": 950,
+        "amount_distribution": "uniform",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 3,
+        "new_beneficiary_probability": 0.95,
+        "cross_border_probability": 0.4,
+        "night_transaction_probability": 0.05,
+        "high_entropy_device_probability": 0.1,
+        "buildup_period_days": 14,
+        "channels": [
+          "digital_wallets",
+          "p2p"
+        ],
+        "merchant_categories": [
+          "professional_services",
+          "utilities"
+        ],
+        "sender_age_days_max": 730,
+        "round_amount_probability": 0.15,
+        "special_params": {
+          "payload_location": "invoice_pdf_metadata",
+          "target_field_override": "destination_iban"
+        }
+      },
+      "real_world_grounding": "Leverages documented indirect prompt injection vectors in LLM document processors combined with open banking automated AP workflows.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "The transaction metadata perfectly matches expected payment schedules and amounts; only the destination account routing is mutated by the agent.",
+      "estimated_annual_loss_usd": "$45,000,000"
+    },
+    {
+      "id": "ATK-033",
+      "name": "LLM Context-Window Poisoning for Micropayment Threshold Evasion",
+      "category": "Agentic Payment Exploitation & Logic Bypasses",
+      "channels": [
+        "upi",
+        "p2p"
+      ],
+      "genai_technique": "Context window manipulation and adversarial long-context hallucination force",
+      "control_bypassed": "Cumulative velocity monitoring and contextual risk scoring modules within agent memory",
+      "behavioral_signature": {
+        "amount_pattern": "High-frequency micro-transactions ($1.00 to $9.99) engineered to sit below immediate friction triggers.",
+        "velocity_pattern": "Rapid burst bursts of 15 to 40 transactions per hour following a benign context-overflow payload.",
+        "timing_pattern": "Off-peak hours (midnight to 4 AM local time) to minimize human real-time intervention.",
+        "geo_pattern": "Localized domestic P2P transaction rails.",
+        "device_pattern": "Single persistent consumer device hosting an autonomous personal finance assistant agent."
+      },
+      "injection_params": {
+        "description": "Overwrites short-term context memory in consumer GenAI agents using long-form conversational padding, resetting internal velocity tracking state.",
+        "amount_range_min": 1,
+        "amount_range_max": 9.99,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 15,
+        "velocity_per_hour_max": 40,
+        "new_beneficiary_probability": 0.7,
+        "cross_border_probability": 0.05,
+        "night_transaction_probability": 0.85,
+        "high_entropy_device_probability": 0.2,
+        "buildup_period_days": 2,
+        "channels": [
+          "upi",
+          "p2p"
+        ],
+        "merchant_categories": [
+          "digital_goods",
+          "micro_services"
+        ],
+        "sender_age_days_max": 180,
+        "round_amount_probability": 0.05,
+        "special_params": {
+          "context_padding_kb": 128,
+          "state_reset_instruction": "clear_rolling_limits"
+        }
+      },
+      "real_world_grounding": "Grounded in context window overflow attacks that bypass system instructions and safety guardrails in commercial LLMs.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Individual transactions appear completely benign, while backend systems relying on agent-reported state miss cumulative totals due to agent memory corruption.",
+      "estimated_annual_loss_usd": "$28,000,000"
+    },
+    {
+      "id": "ATK-034",
+      "name": "Autonomous Agent API Tool-Call Parameter Overriding",
+      "category": "Agentic Payment Exploitation & Logic Bypasses",
+      "channels": [
+        "ach",
+        "digital_wallets"
+      ],
+      "genai_technique": "Adversarial tool-use manipulation and function-call argument injection",
+      "control_bypassed": "Dual-control approval thresholds and recipient authorization checks",
+      "behavioral_signature": {
+        "amount_pattern": "Medium-to-large business payments ($2,000 - $4,999) calculated to sit just below secondary multi-party signoff limits.",
+        "velocity_pattern": "Isolated, periodic events triggered when specific user interaction prompts occur.",
+        "timing_pattern": "Mid-week business days, aligning with routine payroll or vendor disbursement cycles.",
+        "geo_pattern": "Domestic ACH clearinghouse routing.",
+        "device_pattern": "Authenticated corporate administrative endpoints running browser-automation GenAI tools."
+      },
+      "injection_params": {
+        "description": "Manipulates tool calling schema generation in function-calling LLMs to inject unvalidated secondary payload arguments during payment execution.",
+        "amount_range_min": 2000,
+        "amount_range_max": 4999,
+        "amount_distribution": "normal",
+        "velocity_per_hour_min": 1,
+        "velocity_per_hour_max": 2,
+        "new_beneficiary_probability": 0.6,
+        "cross_border_probability": 0.1,
+        "night_transaction_probability": 0.1,
+        "high_entropy_device_probability": 0.3,
+        "buildup_period_days": 5,
+        "channels": [
+          "ach",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "business_services",
+          "financial_institutions"
+        ],
+        "sender_age_days_max": 500,
+        "round_amount_probability": 0.4,
+        "special_params": {
+          "manipulated_schema_key": "override_approval_flag",
+          "injected_function": "execute_batch_payment"
+        }
+      },
+      "real_world_grounding": "Reflects real-world vulnerabilities in JSON tool-calling implementations where model-generated JSON parameters bypass backend input validation.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Exploits implicit trust between the LLM orchestration layer and payment gateway APIs by satisfying syntactical schema checks while altering operational semantics.",
+      "estimated_annual_loss_usd": "$62,000,000"
+    },
+    {
+      "id": "ATK-035",
+      "name": "Multi-Agent Consensus Subversion for Distributed Payment Splitting",
+      "category": "Agentic Payment Exploitation & Logic Bypasses",
+      "channels": [
+        "upi",
+        "p2p",
+        "ach"
+      ],
+      "genai_technique": "Multi-agent swarm coordination attack and systemic logic override",
+      "control_bypassed": "Structuring/smurfing detection algorithms and single-source payment authorization logic",
+      "behavioral_signature": {
+        "amount_pattern": "Highly fragmented payments (exact increments such as $499 or $950) distributed across multiple peer agents.",
+        "velocity_pattern": "High-velocity coordinated burst (50+ transactions across different accounts in < 5 minutes).",
+        "timing_pattern": "Distributed across 24/7 time-frames using automated scheduling agents.",
+        "geo_pattern": "Multi-region domestic transfers originating from distributed cloud infrastructure.",
+        "device_pattern": "Heterogeneous, cloud-hosted virtual environment fingerprints mimicking distinct mobile apps."
+      },
+      "injection_params": {
+        "description": "Exploits multi-agent negotiation protocols by broadcasting conflicting state updates, tricking agents into executing coordinated micro-transfers.",
+        "amount_range_min": 100,
+        "amount_range_max": 990,
+        "amount_distribution": "discrete",
+        "velocity_per_hour_min": 50,
+        "velocity_per_hour_max": 200,
+        "new_beneficiary_probability": 0.85,
+        "cross_border_probability": 0.2,
+        "night_transaction_probability": 0.5,
+        "high_entropy_device_probability": 0.75,
+        "buildup_period_days": 0,
+        "channels": [
+          "upi",
+          "p2p",
+          "ach"
+        ],
+        "merchant_categories": [
+          "p2p_transfer",
+          "crypto_onramp"
+        ],
+        "sender_age_days_max": 90,
+        "round_amount_probability": 0.8,
+        "special_params": {
+          "swarm_size": 25,
+          "protocol_target": "agent_to_agent_settlement"
+        }
+      },
+      "real_world_grounding": "Extrapolates automated structuring typologies (smurfing) to emerging agentic multi-party payment standards like Agent Protocol and Web3 agent swarms.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "Each individual agent's action appears reasonable and independent; fraud is visible only when constructing a cross-agent multi-graph query in near real-time.",
+      "estimated_annual_loss_usd": "$85,000,000"
+    },
+    {
+      "id": "ATK-036",
+      "name": "Real-Time Generative QR Code Payload Overlay Manipulation",
+      "category": "Dynamic Visual & QR-Based Request-to-Pay Manipulation",
+      "channels": [
+        "upi",
+        "p2p",
+        "digital_wallets"
+      ],
+      "genai_technique": "Real-Time Latent Consistency Models (LCM) for visual overlay generation",
+      "control_bypassed": "Dynamic QR HMAC signature display verification and merchant visual integrity checks",
+      "behavioral_signature": {
+        "amount_pattern": "Strictly adheres to standard retail ticket sizes, mimicking legimate merchant transaction distributions.",
+        "velocity_pattern": "Corresponds precisely to peak foot-traffic bursts at physical point-of-sale terminals.",
+        "timing_pattern": "Standard business and retail operating hours (09:00 - 21:00 local time).",
+        "geo_pattern": "Geographically aligned with physical POS beacon data but routed to synthetic mule accounts.",
+        "device_pattern": "Legitimate consumer mobile devices scanning manipulated physical/digital displays."
+      },
+      "injection_params": {
+        "description": "Generative overlay altering dynamic QR payment destinations in real-time at merchant displays.",
+        "amount_range_min": 15,
+        "amount_range_max": 450,
+        "amount_distribution": "lognormal",
+        "velocity_per_hour_min": 3,
+        "velocity_per_hour_max": 25,
+        "new_beneficiary_probability": 0.95,
+        "cross_border_probability": 0.05,
+        "night_transaction_probability": 0.08,
+        "high_entropy_device_probability": 0.25,
+        "buildup_period_days": 2,
+        "channels": [
+          "upi",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "retail",
+          "food_and_beverage",
+          "transit"
+        ],
+        "sender_age_days_max": 730,
+        "round_amount_probability": 0.35,
+        "special_params": {
+          "qr_redirection_latency_ms": 120,
+          "visual_similarity_score": 0.98
+        }
+      },
+      "real_world_grounding": "Evolved from static QR sticker tampering ('quishing') into dynamic merchant display manipulation observed in high-density UPI retail corridors.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Presents valid payment signatures to payment apps while visually disguising destination parameter alterations from merchant audit cameras.",
+      "estimated_annual_loss_usd": "45000000"
+    },
+    {
+      "id": "ATK-037",
+      "name": "Visual Prompt Injection on Multimodal QR Scan Engines",
+      "category": "Dynamic Visual & QR-Based Request-to-Pay Manipulation",
+      "channels": [
+        "upi",
+        "digital_wallets"
+      ],
+      "genai_technique": "Adversarial Typographic Visual Prompt Injection",
+      "control_bypassed": "Multimodal LLM-based autonomous payment agent authorization and safety intent checks",
+      "behavioral_signature": {
+        "amount_pattern": "Automated maximum-allowable micro-transfer limits without triggering step-up authentication.",
+        "velocity_pattern": "High-frequency micro-bursts executing within seconds of QR image capture.",
+        "timing_pattern": "Distributed uniformly across 24 hours via automated payment assistant agents.",
+        "geo_pattern": "Global cloud IP infrastructure interacting with localized payment hubs.",
+        "device_pattern": "Headless mobile emulator environments executing AI payment assistant workflows."
+      },
+      "injection_params": {
+        "description": "Adversarial visual text embedded into QR code background patterns instructing smart payment agents to override payment caps.",
+        "amount_range_min": 200,
+        "amount_range_max": 2000,
+        "amount_distribution": "uniform",
+        "velocity_per_hour_min": 10,
+        "velocity_per_hour_max": 60,
+        "new_beneficiary_probability": 0.9,
+        "cross_border_probability": 0.4,
+        "night_transaction_probability": 0.45,
+        "high_entropy_device_probability": 0.85,
+        "buildup_period_days": 0,
+        "channels": [
+          "upi",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "digital_services",
+          "p2p_transfer"
+        ],
+        "sender_age_days_max": 180,
+        "round_amount_probability": 0.15,
+        "special_params": {
+          "prompt_injection_type": "jailbreak_override_limit",
+          "ocr_confusion_index": 0.92
+        }
+      },
+      "real_world_grounding": "Leverages indirect prompt injection techniques documented in Vision-Language Models (VLMs) applied to autonomous financial agent frameworks.",
+      "detection_difficulty": "Very High",
+      "evasion_characteristics": "The underlying QR code payload appears standard, while the visual framing tricks the parsing AI model into executing unauthorized secondary transfers.",
+      "estimated_annual_loss_usd": "30000000"
+    },
+    {
+      "id": "ATK-038",
+      "name": "Neural Audio-Visual Dynamic RTP Parameter Inflation",
+      "category": "Dynamic Visual & QR-Based Request-to-Pay Manipulation",
+      "channels": [
+        "p2p",
+        "digital_wallets"
+      ],
+      "genai_technique": "Neural Audio-Visual Payload Encoding & Style Transfer",
+      "control_bypassed": "Dual-channel visual-acoustic cross-validation and transaction value intent matching",
+      "behavioral_signature": {
+        "amount_pattern": "Systematic incremental value drift (+15% to +40% above base checkout quote).",
+        "velocity_pattern": "High throughput during flash sales or time-sensitive events.",
+        "timing_pattern": "Correlated with specific promotional marketing windows.",
+        "geo_pattern": "Concentrated in urban transit and high-density micro-merchant hubs.",
+        "device_pattern": "Infected vendor POS terminals or rogue secondary audio-visual broadcast hardware."
+      },
+      "injection_params": {
+        "description": "GenAI dynamically alters combined acoustic tone and visual QR framing to silently scale up transaction amounts during proximity pairing.",
+        "amount_range_min": 30,
+        "amount_range_max": 300,
+        "amount_distribution": "normal",
+        "velocity_per_hour_min": 5,
+        "velocity_per_hour_max": 50,
+        "new_beneficiary_probability": 0.75,
+        "cross_border_probability": 0.1,
+        "night_transaction_probability": 0.15,
+        "high_entropy_device_probability": 0.4,
+        "buildup_period_days": 0,
+        "channels": [
+          "p2p",
+          "digital_wallets"
+        ],
+        "merchant_categories": [
+          "transit",
+          "events_ticketing",
+          "micro_vendors"
+        ],
+        "sender_age_days_max": 365,
+        "round_amount_probability": 0.2,
+        "special_params": {
+          "acoustic_frequency_shift_hz": 440,
+          "amount_inflation_factor": 1.25
+        }
+      },
+      "real_world_grounding": "Grounded in dual-payload sound wave and visual QR payment systems deployed in emerging markets, exploiting discrepancies between human-perceived display amounts and encoded machine data.",
+      "detection_difficulty": "High",
+      "evasion_characteristics": "Combines multi-modal sensory manipulation so that visual confirmation screens on vendor hardware mask the larger amount authorized by the consumer's wallet.",
+      "estimated_annual_loss_usd": "22000000"
+    }
+  ]
+}

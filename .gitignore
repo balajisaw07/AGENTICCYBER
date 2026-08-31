@@ -1,0 +1,56 @@
+# .gitignore
+
+# ── Secrets ────────────────────────────────────────────────────────────────
+.env
+*.key
+*.pem
+
+# ── Python ─────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# ── Data (large files) ─────────────────────────────────────────────────────
+data/raw/
+data/base/
+data/synthetic/*.csv
+data/synthetic/*.parquet
+
+# ── Model artifacts ────────────────────────────────────────────────────────
+defend/models/*.json
+defend/models/*.pkl
+
+# ── Loop state ─────────────────────────────────────────────────────────────
+loop/.loop_state.json
+loop/mutated_attacks/
+loop/taxonomy_round_*.json
+
+# ── Taxonomy checkpoints ────────────────────────────────────────────────────
+identify/.taxonomy_checkpoint.json
+
+# ── IDE ─────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ──────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Logs ────────────────────────────────────────────────────────────────────
+*.log
+
+# ── Keep these tracked ──────────────────────────────────────────────────────
+!data/raw/.gitkeep
+!data/synthetic/.gitkeep
+!data/results/.gitkeep
+!defend/models/.gitkeep
+!loop/mutated_attacks/.gitkeep
